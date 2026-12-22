@@ -1,23 +1,28 @@
 # Origens (SOURCES)
 
-Este repositório é uma **junção**. Cada skill abaixo pertence ao seu autor original; o link
-do upstream está aqui e no README. O `roast` é a única versão adaptada.
+Este repositório é uma **junção curada**. Cada skill abaixo pertence ao seu autor original; o
+link do upstream está aqui e no README. O `roast` é a única versão adaptada.
 
 | Pasta em `skills/` | Upstream | Caminho no upstream | Snapshot | Licença | Alterada aqui? |
 |---|---|---|---|---|---|
 | `roast` | https://github.com/eduardoweberai-cloud/claude-skills | `skills/roast/` | `b0b6bd38` (2026-09-18) | MIT | **Sim** (v2.0.0) |
 | `i-have-adhd` | https://github.com/ayghri/i-have-adhd | `skills/i-have-adhd/` | `658a9d0f` (2026-12-10) | MIT | Não |
-| `cavecrew` … `verify-and-stop` (22 skills) | https://github.com/JuliusBrussee/caveman | `skills/<nome>/` | `c5fea1e0` (2026-12-08) | Apache-2.0 | Não |
+| `caveman` | https://github.com/JuliusBrussee/caveman | `skills/caveman/` | `c5fea1e0` (2026-12-08) | Apache-2.0 | **2 ajustes** (ver abaixo) |
 
 Página da skill `roast` original: https://skillmd.com/skills/eduardoweberai-cloud/roast
 
-## Skills da família caveman incluídas
+## Ajustes no `caveman`
 
-`cavecrew`, `caveman`, `caveman-commit`, `caveman-compress`, `caveman-discover`,
-`caveman-evidence-review`, `caveman-explore`, `caveman-help`, `caveman-learn`,
-`caveman-manage`, `caveman-optimize`, `caveman-review`, `caveman-setup`, `caveman-stats`,
-`investigate-first`, `lean-build`, `megacave`, `migration`, `safe-refactor`,
-`surgical-patch`, `ultracave`, `verify-and-stop`.
+Cópia fiel, com 2 ajustes para funcionar sozinho neste repo (as skills irmãs não estão aqui):
+
+1. Removida a linha que apontava `/caveman ultra` e `/caveman wenyan` para as skills
+   `ultracave` e `megacave`.
+2. Removida a menção a `/caveman-compress` (skill não incluída).
+
+O resto da suíte Caveman (21 skills: `caveman-review`, `caveman-commit`, `caveman-compress`,
+`ultracave`, `megacave`, `cavecrew`, `caveman-*`, `investigate-first`, `lean-build`,
+`migration`, `safe-refactor`, `surgical-patch`, `verify-and-stop`) fica no upstream:
+https://github.com/JuliusBrussee/caveman/tree/main/skills
 
 ## Arquivos de licença
 
@@ -28,12 +33,8 @@ Página da skill `roast` original: https://skillmd.com/skills/eduardoweberai-clo
 ## Como atualizar uma cópia fiel
 
 ```bash
-# exemplo: atualizar a família caveman
 git clone --depth 1 https://github.com/JuliusBrussee/caveman.git /tmp/caveman
-for d in /tmp/caveman/skills/*/; do
-  [ -f "$d/SKILL.md" ] || continue
-  rsync -a --delete "$d" "skills/$(basename "$d")/"
-done
+rsync -a --delete /tmp/caveman/skills/caveman/ skills/caveman/
 ```
 
-Depois atualize o hash do snapshot nesta tabela.
+Depois reaplique os 2 ajustes acima e atualize o hash do snapshot nesta tabela.
