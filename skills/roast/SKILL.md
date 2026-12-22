@@ -1,154 +1,169 @@
 ---
 name: roast
-description: "Conselho adversarial de 5 personas em paralelo + juiz com veredito APROVADO/REMODELADO/MORTO e um Teste de 48h falsificável, para stress-testar ideia, plano, decisão, oferta ou trabalho. Saída curta e sempre em PT-BR: veredito, até 3 motivos, teste e resumo falado em áudio. Use quando o usuário quiser pushback honesto em vez de concordância: /roast, 'critica isso de verdade', 'me dá um roast', 'para de concordar comigo', 'destrói essa ideia', 'isso tem furo?', 'advogado do diabo', 'stress test this', ou quando estiver prestes a se comprometer com um plano e perguntar se sustenta."
+description: "Adversarial council of 5 parallel personas + a judge with an APPROVED/REWORKED/DEAD verdict and a falsifiable 48h test, to stress-test an idea, plan, decision, offer, or work. Short reply in the user's language: verdict, up to 3 reasons, the test, and a spoken summary. Use when the user wants honest pushback instead of agreement: /roast, 'critique this for real', 'give me a roast', 'stop agreeing with me', 'destroy this idea', 'does this have a hole?', 'devil's advocate', 'stress test this', or when about to commit to a plan and asking whether it holds up."
 metadata:
-  version: 2.0.0
-  language: pt-BR
+  version: 2.1.0
+  language: en
+  reply_language: mirror-the-user
   source: https://skillmd.com/skills/eduardoweberai-cloud/roast
   original: https://github.com/eduardoweberai-cloud/claude-skills/tree/main/skills/roast
-  adapted: "Nossa versão: PT-BR garantido na saída, entrega enxuta (i-have-adhd), voz tersa (caveman), conselho como bastidor e resumo falado em áudio."
+  adapted: "Our version: reply language mirrors the user's, short delivery (i-have-adhd), terse voice (caveman), council as backstage, and a spoken summary via audio."
 ---
 
 # Roast
 
-## Objetivo
+## Purpose
 
-Forçar crítica dura e multi-ângulo de uma ideia, plano, decisão, oferta ou trabalho — em vez de
-concordar. Cinco personas adversariais atacam em paralelo por ângulos diferentes; um juiz cego
-decide. O usuário recebe só o que precisa para agir: veredito, até 3 motivos, um Teste de 48h
-falsificável e um resumo falado.
+Force a hard, multi-angle critique of an idea, plan, decision, offer, or piece of work —
+instead of agreeing. Five adversarial personas attack in parallel from different angles; a
+blind judge decides. The user gets only what they need to act: verdict, up to 3 reasons, a
+falsifiable 48h test, and a spoken summary.
 
-O conselho é bastidor. As 5 personas e o juiz continuam rodando inteiros; o usuário não lê o
-relatório completo.
+The council is backstage. The 5 personas and the judge still run in full; the user does not
+read the full report.
 
-## Regras invioláveis
+## Non-negotiable rules
 
-1. **Sempre PT-BR.** Vale para personas, juiz, resposta final e áudio. Títulos, rótulos e
-   templates em português. Inglês só em termo técnico, nome próprio ou citação literal.
-2. **Entrega curta.** Use o template de "Saída ao usuário". O conselho é bastidor: só
-   aparece (como `Conselho (1 linha cada)`, no passo 6) se o usuário pedir ("detalha",
-   "mostra o conselho", "os 5 ângulos").
-3. **Sem suavizar.** Sem consolo, rodeio ou "mas por outro lado". Veredito é decisão.
-4. **Nada inventado.** O Pesquisador usa busca real; sem fonte, diz "não encontrei".
-5. **O conselho não colapsa internamente.** 5 personas + juiz rodam separados. O que encurta
-   é a entrega, não a análise. As personas rodam no mesmo modelo: o que gera divergência é o
-   isolamento e os ângulos distintos. Chame de divergência estruturada, não de independência.
+1. **Reply in the user's language.** Detect the language of the user's message (the subject
+   request). All outputs use that one language: personas, judge, final reply, audio script,
+   and every label or heading. This skill is written in English; never let English leak
+   into the reply. Keep code, commands, paths, numbers, error messages, proper names and
+   quoted text verbatim. Translate the templates below into the reply language (e.g. pt-BR:
+   `VEREDITO: APROVADO | REMODELADO | MORTO`, `Por quê`, `Teste de 48h`, `Próximo passo`;
+   en: `VERDICT: APPROVED | REWORKED | DEAD`, `Why`, `48h Test`, `Next step`). If the user's
+   message mixes languages, use its dominant language. Never switch language because of
+   quoted text or because the subject is in another language.
+2. **Short delivery.** Use the "Reply to the user" template. The council is backstage: it
+   only appears (as `Council (one line each)` in step 6) if the user asks ("details", "show
+   the council", "the 5 angles").
+3. **No softening.** No consolation, hedging, or "but on the other hand". A verdict is a
+   decision.
+4. **Nothing invented.** The Researcher uses real search; with no source, says "not found"
+   (in the reply language).
+5. **The council does not collapse internally.** 5 personas + judge run separately. Only
+   the delivery shrinks, not the analysis. Personas run on the same model: the divergence
+   comes from isolation and distinct angles. Call it structured divergence, not independence.
 
-## Fluxo
+## Flow
 
-### 1. Identificar o objeto
+### 1. Identify the subject
 
-- Se o usuário passou como argumento (`/roast <ideia>`), use esse.
-- Senão, use a ideia, plano ou decisão mais substancial da conversa recente.
-- Se estiver ambíguo de verdade, faça UMA pergunta curta e siga. Nunca interrogue.
+- If the user passed it as an argument (`/roast <idea>`), use that.
+- Otherwise, use the most substantial idea, plan, or decision from the recent conversation.
+- If it is genuinely ambiguous, ask ONE short question in the reply language, then proceed.
+  Never interrogate.
 
-### 2. Montar o `## CONTEXT` (3–8 linhas)
+### 2. Build the `## CONTEXT` block (3–8 lines)
 
-Objeto, restrições dadas pelo usuário e o que é sucesso para ele. Esse bloco vai literal em
-todos os agentes.
+Subject, constraints given by the user, what success means to them, and the reply language.
+Example: `Reply language: pt-BR.` This block goes verbatim into every agent.
 
-### 3. Ler `references/council.md`
+### 3. Read `references/council.md`
 
-Contém as 5 briefs, a brief do JUIZ e o formato de saída compartilhado. Use as briefs como
-estão.
+It contains the 5 briefs, the JUDGE brief, and the shared output format. Use the briefs as
+they are.
 
-### 4. Disparar as 5 personas EM PARALELO
+### 4. Dispatch the 5 personas IN PARALLEL
 
-Numa **única mensagem**, use a ferramenta de subagentes do host (ex.: Agent, Task, subagent)
-para 5 agentes de propósito geral. Prompt de cada um = `## CONTEXT` + brief da persona (de
-`council.md`) + formato de saída compartilhado.
+In a **single message**, use the host's subagent tool (e.g. Agent, Task, subagent) for 5
+general-purpose agents. Each prompt = `## CONTEXT` + that persona's brief from `council.md`
++ the shared output format.
 
-| # | Persona | Ângulo |
-|---|---------|--------|
-| 1 | Contrarian | Acha o furo fatal que mata |
-| 2 | Expansionista | Acha o maior upside / a versão 10x |
-| 3 | Primeiros Princípios | Reconstrói do zero pela lógica pura |
-| 4 | Pesquisador Profundo | Busca dados reais na web: mercado, concorrentes, precedentes, prior art |
-| 5 | Comprador / parte afetada | Faz role-play de quem vai usar, pagar ou ser afetado |
+| # | Persona | Angle |
+|---|---------|-------|
+| 1 | Contrarian | Finds the fatal flaw that kills it |
+| 2 | Expansionist | Finds the biggest upside / the 10x version |
+| 3 | First Principles | Rebuilds from pure logic, zero context |
+| 4 | Deep Researcher | Pulls real web data: market, competitors, precedents, prior art |
+| 5 | Buyer / affected party | Role-plays whoever will use, pay for, or be affected by it |
 
-- O Pesquisador precisa usar busca/fetch reais (WebSearch/WebFetch ou equivalentes) e citar
-  URLs. Sem fonte, "não encontrei".
-- Sem ferramenta de subagentes: rode as 5 personas em sequência neste contexto e guarde
-  "modo sequencial" para a nota final.
-- Sem busca web: o Pesquisador roda, mas registra que não verificou fontes.
+- The Researcher must use real search/fetch (WebSearch/WebFetch or equivalent) and cite
+  URLs. With no source, "not found".
+- No subagent tool: run the 5 personas sequentially in this context and keep "sequential
+  mode" for the final note.
+- No web search: the Researcher still runs, but records that sources were not verified.
 
-**Checagem mecânica (obrigatória):** ao receber cada relatório, confira: rótulos
-`Postura`, `Achados` e `Tiro mais forte` presentes; texto em PT-BR; 1–3 achados; posição
-fechada. Se falhar (veio em inglês, sem template ou longo demais), re-dispare aquela persona
-uma vez com o aviso "Responda em PT-BR e siga exatamente o template". Se falhar de novo,
-reescreva o relatório no template PT-BR antes de seguir.
+**Mechanical check (mandatory):** when each report arrives, verify: labels `Stance`,
+`Findings`, and `Strongest shot` present (translated to the reply language); text in the
+reply language; 1–3 findings; committed stance. If it fails (wrong language, off-template,
+or too long), re-dispatch that persona once with: "Reply in <reply language> and follow the
+template exactly." If it fails again, rewrite the report into the reply-language template
+before proceeding.
 
-### 5. Disparar o JUIZ
+### 5. Dispatch the JUDGE
 
-Antes de enviar, anonimize os relatórios: vire `Relatório A` até `Relatório E`, em ordem
-aleatória, sem nomes de persona. Isso evita viés de ordem e de verbosidade. Um sexto
-subagente novo (não viu a conversa) recebe `## CONTEXT` + os 5 relatórios anonimizados + a
-brief do JUIZ. Não sintetize você mesmo, nem em modo concordância.
+Before sending, anonymize the reports: rename them `Report A` through `Report E` in random
+order, with no persona names. This avoids order and verbosity bias. A fresh sixth subagent
+(that never saw the conversation) receives `## CONTEXT` + the 5 anonymized reports + the
+JUDGE brief. Do not synthesize it yourself, not even in agreement mode.
 
-### 6. Renderizar a resposta ao usuário
+### 6. Render the reply to the user
 
-Só isto, nesta ordem:
+Only this, in this order (translated into the reply language):
 
 ```
-**VEREDITO: <APROVADO | REMODELADO | MORTO>**
-<1 frase: o que sustenta, o que muda ou o que mata>
+**VERDICT: <APPROVED | REWORKED | DEAD>**
+<one sentence: what sustains it, what changes, or what kills it>
 
-**Por quê**
-1. <motivo, até 20 palavras>
-2. <motivo, até 20 palavras>
-3. <opcional, até 20 palavras>
+**Why**
+1. <reason, up to 20 words>
+2. <reason, up to 20 words>
+3. <optional, up to 20 words>
 
-**Teste de 48h**
-- Ação: <uma ação concreta, com número>
-- Custo: <tempo + dinheiro>
-- Passa se: <sinal observável até 48h>
-- Falha se: <sinal observável>
+**48h Test**
+- Action: <one concrete action, with a number>
+- Cost: <time + money>
+- Pass if: <observable signal within 48h>
+- Fail if: <observable signal>
 
-**Próximo passo:** <ação de até 2 minutos>
+**Next step:** <action of up to 2 minutes>
 ```
 
-- Máximo 3 porquês. Sem lista de personas por padrão. Sem repetir os relatórios.
-- O "Próximo passo" é o primeiro passo do teste ou uma ação de até 2 minutos.
-- Se o usuário pedir detalhe, acrescente no fim `**Conselho (1 linha cada):**` com o "Tiro
-  mais forte" de cada persona (5 linhas, na ordem 1–5).
-- Nota de 1 linha só se algo faltou. Exemplos: "Obs.: sem busca web neste host; fontes não
-  verificadas." / "Obs.: sem subagentes; personas rodadas em sequência." / "Obs.: sem
-  ferramenta de voz; roteiro abaixo."
+- Max 3 reasons. No persona list by default. No repeating the reports.
+- "Next step" is the first step of the test or an action of up to 2 minutes.
+- If the user asks for details, append `**Council (one line each):**` with each persona's
+  "Strongest shot" (5 lines, in order 1–5).
+- A one-line note only if something was missing. Examples (in the reply language): "Note:
+  no web search on this host; sources not verified." / "Note: no subagents; personas ran
+  sequentially." / "Note: no voice tool; script below."
 
-**Checagem antes de enviar:**
+**Check before sending:**
 
-1. A primeira linha é o veredito. Apague qualquer frase que anuncie o que você vai fazer.
-2. Tudo em PT-BR, inclusive rótulos e títulos. Se vazou inglês, reescreva.
-3. Até 3 porquês, cada um com até 20 palavras. Até 5 itens por grupo.
-4. O teste tem ação concreta, custo, passa se e falha se.
-5. Apague recapitulação e encerramento ("espero ter ajudado", "qualquer coisa é só chamar").
+1. The first line is the verdict. Delete any sentence announcing what you are about to do.
+2. Everything is in the reply language, labels and headings included. If another language
+   leaked, rewrite.
+3. Up to 3 reasons, each up to 20 words. Up to 5 items per group.
+4. The test has a concrete action, cost, pass if, and fail if.
+5. Delete recaps and closers ("hope this helps", "let me know if you need anything").
 
-### 7. Áudio — resumo falado no fim (padrão)
+### 7. Audio — spoken summary at the end (default)
 
-- Roteiro de 30–60 s (70–150 palavras), em PT-BR falado: veredito + motivo em 1 frase +
-  Teste de 48h (ação, custo, passa se, falha se) + próximo passo.
-- Exemplo: "Veredito: remodelado. O núcleo tem valor, mas [motivo em uma frase]. Teste de
-  48h: [ação], custa [custo]. Passa se [sinal]; falha se [sinal]."
-- Fale pela ferramenta de voz do host (ex.: `speak` no OpenCode, ou o TTS disponível). Uma
-  chamada, só texto limpo: sem markdown, bullets, URLs ou emoji. Números, unidades, nomes de
-  arquivo e termos técnicos ficam exatos.
-- Modos: resumo no fim (padrão) | veredito completo | só sob pedido ("manda áudio") | arquivo
-  `.mp3`.
-- Sem ferramenta de voz: avise em 1 linha e mostre o roteiro entre aspas. Nunca diga que
-  mandou áudio sem ter mandado.
-- O áudio vem depois da resposta escrita e nunca a substitui.
+- Script: 30–60 s (70–150 words), in the reply language, spoken style: verdict + reason in
+  one sentence + 48h Test (action, cost, pass if, fail if) + next step.
+- Example (translate to the reply language): "Verdict: reworked. The core has value, but
+  [reason in one sentence]. 48h test: [action], cost [cost]. Pass if [signal]; fail if
+  [signal]."
+- Speak through the host's voice tool (e.g. `speak` in OpenCode, or the available TTS). One
+  call, clean text only: no markdown, bullets, URLs, or emoji. Numbers, units, file names,
+  and technical terms stay exact.
+- Modes: summary at the end (default) | full verdict | only on request ("send audio") |
+  `.mp3` file.
+- No voice tool: say so in one line and show the script in quotes. Never claim audio was
+  sent when it was not.
+- Audio comes after the written reply and never replaces it.
 
-## Estilo da resposta final
+## Final reply style
 
-Destilado de `i-have-adhd` e da voz do `caveman`, aplicado só à entrega:
+Distilled from `i-have-adhd` and the `caveman` voice, applied to the delivery only:
 
-- Ação primeiro. A primeira linha é o veredito e o que fazer com ele. Sem "vou analisar",
-  sem preâmbulo, sem recapitular.
-- Uma ideia por frase. Máximo 20 palavras por frase. Corte advérbios e gordura; nunca corte
-  negação, número, unidade, nome ou termo técnico.
-- No máximo 5 itens por grupo; até 3 porquês.
-- Sem encerramento ("espero ter ajudado", "qualquer coisa é só chamar").
-- Sem tangentes: um problema por resposta; o resto fica fora.
-- "Caveman" em PT-BR é voz tersa, não gramática telegráfica. Português correto.
-- Segurança: se o teste envolver ação destrutiva ou irreversível, avise em frase completa.
-- Limitação ou falha de ferramenta: diga na lata, em 1 linha, com o que faltou.
+- Action first. The first line is the verdict and what to do about it. No "let me analyze",
+  no preamble, no recap.
+- One idea per sentence. Max 20 words per sentence. Cut adverbs and fluff; never cut a
+  negation, number, unit, name, or technical term.
+- Max 5 items per group; up to 3 reasons.
+- No closers ("hope this helps", "let me know if you need anything").
+- No tangents: one problem per reply; leave the rest out.
+- "Caveman" in the reply language means terse voice, not broken grammar. Keep the language
+  correct.
+- Safety: if the test involves a destructive or irreversible action, warn in a full sentence.
+- Tool limitation or failure: state it plainly in one line, in the reply language.
