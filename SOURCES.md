@@ -1,8 +1,8 @@
 # Origens (SOURCES)
 
 Este repositório é uma **junção curada**. Cada skill abaixo pertence ao seu autor original; o
-link do upstream está aqui e no README. O `roast` e o `create-content-pt-br` são as versões
-adaptadas.
+link do upstream está aqui e no README. O `roast`, o `create-content-pt-br` e o `short-video`
+são as versões adaptadas.
 
 | Pasta em `skills/` | Upstream | Caminho no upstream | Snapshot | Licença | Alterada aqui? |
 |---|---|---|---|---|---|
@@ -13,6 +13,7 @@ adaptadas.
 | `caveman-commit` | https://github.com/JuliusBrussee/caveman | `skills/caveman-commit/` | `c5fea1e0` (2026-12-08) | Apache-2.0 | Não |
 | `create-content-pt-br` | https://post.yaps.ai/pt-br/ferramentas/500-ganchos-virais-cada-um-gratis/ | https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md | `cc29a23e` (coleta 2026-04-20) | CC0-1.0 | **Sim** (PT-BR + guia "quando usar") |
 | `create-content-en` | https://post.yaps.ai/tools/viral-hook-library/ | https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md | `cc29a23e` (coleta 2026-04-20) | CC0-1.0 | Não (original em inglês) |
+| `short-video` | (interno — derivado da skill Projeto Europa Short, sem canal/nicho fixo) | — | v13 (2026-12-23) | MIT | **Sim** (genérica) |
 
 Página da skill `roast` original: https://skillmd.com/skills/eduardoweberai-cloud/roast
 
@@ -26,6 +27,23 @@ https://post.yaps.ai/tools/assets/viral-hooks.json (coleta em 2026-04-20) e pres
 original; a página em PT-BR é uma tradução. Aqui o `create-content-en` mantém os modelos em
 inglês e o `create-content-pt-br` usa a versão em português com o guia de uso e as regras da
 skill. Nenhum gancho foi inventado ou reescrito; só organização e camada de instrução.
+
+## Short-video (`short-video`)
+
+Skill genérica de short vertical derivada de uma skill interna (Projeto Europa Short),
+reescrita para qualquer canal, nicho ou tema: remove regras de canal/região/tema fixo e
+mantém o padrão de excelência (caso único datado, hook de história, B≠T, causal≠prova, regra,
+CTA, QA de 25 checks). Inclui:
+
+- `scripts/` — Cartesia TTS/clone, tighten, caption_times, align_cuts, timeline, make_music,
+  make_sfx e qa_short (25 checks) já generalizados (qualquer idioma/tema/duração via qaSpec).
+- `template/remotion/` — projeto Remotion de exemplo, data-driven e com modo `audit` (kit
+  próprio; fontes DejaVu em `public/fonts`, licença Bitstream Vera/DejaVu livre).
+- `references/remotion-bibliotecas.md` — guia das bibliotecas Remocn, RemotionUI, snapcn
+  (grátis MIT; Pro pago), Onda, Remotion Elements (licença Remotion) e Remotion Bits (MIT).
+- `references/storytelling.md` — levers/gates e indicação das skills MIT
+  `yaxeen/storytelling-skills` e `kobingogo/addictive-storytelling-skill` (nenhum arquivo
+  delas foi copiado; só documentação/recomendação).
 
 ## Ajustes no `caveman`
 

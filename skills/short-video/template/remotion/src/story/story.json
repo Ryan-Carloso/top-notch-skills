@@ -1,0 +1,40 @@
+{
+  "title": "Modelo de story",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "blocks": [
+    {
+      "id": "a",
+      "machine": "hook",
+      "start": 0,
+      "dur": 120,
+      "voiceStart": 0,
+      "audio": "story/voice-a.wav",
+      "chunks": ["Primeira frase do gancho."],
+      "spoken": ["Primeira frase do gancho."],
+      "captionTimes": [[2, 60]],
+      "data": {
+        "lines": ["Uma frase de", "gancho.", "E o resto."],
+        "accentLine": 1
+      }
+    }
+  ],
+  "durationInFrames": 120,
+  "qaSpec": {
+    "hook": "a:0",
+    "thesis": "a:0",
+    "proof": "a:0",
+    "causal": "a:0",
+    "twist": "a",
+    "hookFacts": [],
+    "thesisFacts": [],
+    "causalFacts": [],
+    "proofFacts": [],
+    "hookLimitS": 4.0,
+    "thesisLimitS": 14.0,
+    "durationRangeS": [20.0, 60.0],
+    "sizeRangeMB": [3.0, 25.0]
+  },
+  "factSheet": []
+}
