@@ -1,9 +1,10 @@
 # Top Notch Skills
 
-Junção curada de 5 skills de agente. Só entra o que funciona sozinho. Cada skill mantém
-crédito, licença e link da origem. Só o `roast` é nosso, derivado e melhorado.
+Junção curada de 8 skills de agente. Só entra o que funciona sozinho. Cada skill mantém
+crédito, licença e link da origem. Só o `roast`, o `create-content-pt-br` e o `short-video`
+são nossos, derivados e melhorados.
 
-## As 5 skills
+## As 8 skills
 
 | Skill | O que é, em 1 linha | Origem | Status aqui |
 |---|---|---|---|
@@ -12,9 +13,14 @@ crédito, licença e link da origem. Só o `roast` é nosso, derivado e melhorad
 | [`caveman`](skills/caveman/SKILL.md) | Voz tersa: resposta primeiro, gordura cortada, todo fato técnico intacto. Ativa com `/caveman`, desliga com "stop caveman". | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman) | Cópia fiel (2 ajustes) |
 | [`caveman-review`](skills/caveman-review/SKILL.md) | Revisão de código comprimida: 1 linha por achado (local, problema, correção). | [JuliusBrussee/caveman · caveman-review](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-review) | Cópia fiel |
 | [`caveman-commit`](skills/caveman-commit/SKILL.md) | Mensagem de commit Conventional Commits, curta e direta. | [JuliusBrussee/caveman · caveman-commit](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-commit) | Cópia fiel |
+| [`create-content-pt-br`](skills/create-content-pt-br/SKILL.md) | 500 ganchos virais em PT-BR (1.500 exemplos) para abrir Reels, TikTok, Shorts, carrosséis e posts, com guia de quando usar cada categoria. | [Post Yaps · 500 ganchos](https://post.yaps.ai/pt-br/ferramentas/500-ganchos-virais-cada-um-gratis/) · [awesome-ai-startup-stack](https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md) | **Nossa versão** (PT-BR + guia) |
+| [`create-content-en`](skills/create-content-en/SKILL.md) | 500 viral hooks in English (1,500 examples) to open Reels, TikTok, Shorts, carousels, and posts, with a when-to-use guide. | [Post Yaps hook library](https://post.yaps.ai/tools/viral-hook-library/) · [awesome-ai-startup-stack](https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md) | Cópia fiel (EN) |
+| [`short-video`](skills/short-video/SKILL.md) | Produz Shorts/vídeos verticais 1080×1920 para qualquer nicho: roteiro story-first, B assimétrico, twist causal, regra, CTA, Remotion data-driven, voz Cartesia, trilha/SFX, legendas e QA de 25 checks. Inclui bibliotecas Remotion e passe de storytelling. | Skill genérica (derivada do Projeto Europa Short) + [bibliotecas Remotion](skills/short-video/references/remotion-bibliotecas.md) + [storytelling](skills/short-video/references/storytelling.md) | **Nossa versão** (genérica, v13) |
 
-> **Isto é uma junção.** Não somos autores do `i-have-adhd` nem do `caveman` e derivados. Os
-> créditos são dos autores originais. O `roast` é derivado do trabalho de Eduardo Weber
+> **Isto é uma junção.** Não somos autores do `i-have-adhd` nem do `caveman` e derivados, nem
+> da biblioteca de ganchos (CC0, Post Yaps / awesome-ai-startup-stack). O `short-video` é nosso
+> (genérico) e recomenda bibliotecas MIT de terceiros sem copiá-las. Os créditos são dos
+> autores originais. O `roast` é derivado do trabalho de Eduardo Weber
 > (`eduardoweberai-cloud/claude-skills`, MIT). Links, commits de origem e licenças estão em
 > [SOURCES.md](SOURCES.md) e [LICENSES/](LICENSES/).
 
@@ -73,21 +79,27 @@ cp -R top-notch-skills/skills/* ~/.claude/skills/
 ```
 
 Depois é só invocar: `/roast`, `/i-have-adhd`, `/caveman`, `/caveman-review`,
-`/caveman-commit`. O `roast` precisa de ferramenta de subagentes para rodar as 5 personas +
-juiz em paralelo; sem ela, roda em sequência e avisa. O áudio é opcional: sem ferramenta de
-voz, o roteiro vem no texto.
+`/caveman-commit`, `/create-content-pt-br`, `/create-content-en`, `/short-video`. As duas de
+conteúdo também disparam sozinhas quando o pedido é gancho/hook/abertura para vídeo ou post; a
+`short-video` dispara quando o pedido é criar/roteirizar/renderizar um short ou vídeo curto
+vertical (o template Remotion precisa de `npm install` e da chave Cartesia para a voz). O `roast` precisa de
+ferramenta de subagentes para rodar as 5 personas + juiz em paralelo; sem ela, roda em
+sequência e avisa. O áudio é opcional: sem ferramenta de voz, o roteiro vem no texto.
 
 ## Estrutura
 
 ```
 skills/
-  roast/           nossa versão (SKILL.md + references/council.md), em inglês
-  i-have-adhd/     cópia fiel do upstream
-  caveman/         cópia fiel do upstream, com 2 ajustes
-  caveman-review/  cópia fiel do upstream
-  caveman-commit/  cópia fiel do upstream
-LICENSES/          textos completos das licenças de origem
-SOURCES.md         origem, commit e licença de cada skill
+  roast/                  nossa versão (SKILL.md + references/council.md), em inglês
+  i-have-adhd/            cópia fiel do upstream
+  caveman/                cópia fiel do upstream, com 2 ajustes
+  caveman-review/         cópia fiel do upstream
+  caveman-commit/         cópia fiel do upstream
+  create-content-pt-br/   nossa versão em PT-BR (SKILL.md + references/hooks-pt-br.md)
+  create-content-en/      original em inglês (SKILL.md + references/hooks-en.md)
+  short-video/            nossa versão genérica (SKILL.md + references/ + scripts/ + template/remotion/)
+LICENSES/                 textos completos das licenças de origem
+SOURCES.md                origem, commit e licença de cada skill
 ```
 
 ## Créditos e licenças
@@ -97,5 +109,8 @@ SOURCES.md         origem, commit e licença de cada skill
 | [eduardoweberai-cloud/claude-skills](https://github.com/eduardoweberai-cloud/claude-skills) | Eduardo Weber | MIT |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | Ayoub Ghriss | MIT |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Julius Brussee | Apache-2.0 |
+| [awesome-ai-startup-stack · marketing-video-hooks](https://github.com/richawo/awesome-ai-startup-stack) / [Post Yaps](https://post.yaps.ai/tools/viral-hook-library/) | richawo / Post Yaps (via ClipsPal Hook Library) | CC0-1.0 |
 
-Nossas modificações no `roast` seguem MIT (veja [LICENSE](LICENSE)).
+| [yaxeen/storytelling-skills](https://github.com/yaxeen/storytelling-skills) / [kobingogo/addictive-storytelling-skill](https://github.com/kobingogo/addictive-storytelling-skill) | Muhammad Yasin / kobingogo | MIT (referência no `short-video`) |
+
+Nossas modificações no `roast`, `create-content-pt-br` e `short-video` seguem MIT (veja [LICENSE](LICENSE)).
