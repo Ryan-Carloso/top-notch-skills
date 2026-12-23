@@ -1,0 +1,56 @@
+---
+name: create-content-en
+description: "Library of 500 viral hook templates in English (15 categories, 1,500 examples) to open Reels, TikTok, YouTube Shorts, carousels, posts, and ads. Use when the user asks for hooks, hook ideas, opening lines, first sentences, titles, video/post openers, or short-form content scripts in English."
+license: CC0-1.0
+metadata:
+  version: 1.0.0
+  language: en
+  category: "create-content"
+  tags: "content creation, hooks, copywriting, reels, tiktok, shorts, carousel, social media"
+  source: "https://post.yaps.ai/tools/viral-hook-library/"
+---
+
+# Create Content — Viral Hooks (English)
+
+Use the library in `references/hooks-en.md` to deliver ready-to-use hooks for the user's topic instead of generic openings.
+
+## Workflow
+
+1. Identify topic, audience, platform, goal (reach, sales, authority, engagement), and how many hooks they want. If a secondary detail is missing, assume the most likely one and proceed; only ask when the topic cannot be inferred.
+2. Pick 2–4 categories from the table below. For "just one hook", use the category that best fits the goal.
+3. Read **only the needed sections** of the reference. Never load the whole file (~130 KB):
+   - `grep -n '^## ' references/hooks-en.md` lists the categories and line numbers;
+   - read only the range for the category you need (`sed -n '<start>,<end>p'` or Read with offset/limit).
+4. Choose 1–3 templates per category, replace every `[bracket]` with concrete details from the topic, and check that the hook sounds natural out loud.
+5. Return the finished hooks (no brackets), numbered and labeled by category; add one line on when each group works best. No preamble, no sign-off.
+6. If the user picks a hook, expand it into a short script (hook → body → CTA) keeping the first 3 seconds strong.
+
+## When to use each category
+
+| Goal / situation | Category |
+|---|---|
+| Reach people who do not know you with mystery/secrets | Curiosity |
+| Show authority, data, and experience | Expertise |
+| Challenge a popular belief and spark debate | Contrarian |
+| Share backstage info and industry secrets | Insider |
+| Call out a specific audience by behavior/pain | Callout |
+| Show before/after and a measurable result | Transformation |
+| Warn about a mistake, trap, or risk | Warning |
+| Create urgency with a real deadline/opportunity | FOMO |
+| Prove with numbers, screenshots, and case studies | Proof |
+| Comment on a trend and the future of the niche | Prediction |
+| Show a real test ("I did X for Y days") | Experiment |
+| Stop the scroll with a surprising fact | Shock |
+| Humanize with vulnerability/an uncomfortable truth | Confession |
+| Drive interaction and challenge the audience | Challenge |
+| Tell a personal story with tension and a twist | Storytime |
+
+## Rules
+
+- Write in English (or mirror the user's language if they switch).
+- Filled hook > raw template. If a specific detail is missing (a real number, deadline), state in one line what the user needs to supply.
+- Examples in the reference are illustrative: never invent a statistic, study, result, or story to fill a hook. Ask for the data or switch category.
+- Only promise what the content delivers: the hook opens a curiosity/promise the rest of the post or video must resolve.
+- Prefer 5–10 varied options over 30 similar ones. If asked for more, pull from more categories.
+- Do not mention the reference or the word "template"; the reply is the content.
+- If the user asks for the Portuguese version, use the `create-content-pt-br` skill.

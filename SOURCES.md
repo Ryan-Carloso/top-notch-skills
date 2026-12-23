@@ -1,7 +1,8 @@
 # Origens (SOURCES)
 
 Este repositório é uma **junção curada**. Cada skill abaixo pertence ao seu autor original; o
-link do upstream está aqui e no README. O `roast` é a única versão adaptada.
+link do upstream está aqui e no README. O `roast` e o `create-content-pt-br` são as versões
+adaptadas.
 
 | Pasta em `skills/` | Upstream | Caminho no upstream | Snapshot | Licença | Alterada aqui? |
 |---|---|---|---|---|---|
@@ -10,8 +11,21 @@ link do upstream está aqui e no README. O `roast` é a única versão adaptada.
 | `caveman` | https://github.com/JuliusBrussee/caveman | `skills/caveman/` | `c5fea1e0` (2026-12-08) | Apache-2.0 | **2 ajustes** (ver abaixo) |
 | `caveman-review` | https://github.com/JuliusBrussee/caveman | `skills/caveman-review/` | `c5fea1e0` (2026-12-08) | Apache-2.0 | Não |
 | `caveman-commit` | https://github.com/JuliusBrussee/caveman | `skills/caveman-commit/` | `c5fea1e0` (2026-12-08) | Apache-2.0 | Não |
+| `create-content-pt-br` | https://post.yaps.ai/pt-br/ferramentas/500-ganchos-virais-cada-um-gratis/ | https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md | `cc29a23e` (coleta 2026-04-20) | CC0-1.0 | **Sim** (PT-BR + guia "quando usar") |
+| `create-content-en` | https://post.yaps.ai/tools/viral-hook-library/ | https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md | `cc29a23e` (coleta 2026-04-20) | CC0-1.0 | Não (original em inglês) |
 
 Página da skill `roast` original: https://skillmd.com/skills/eduardoweberai-cloud/roast
+
+## Ganchos (`create-content-pt-br` / `create-content-en`)
+
+A biblioteca de 500 ganchos e 1.500 exemplos vem do `marketing-video-hooks.md` do
+[awesome-ai-startup-stack](https://github.com/richawo/awesome-ai-startup-stack), publicado sob
+**CC0 1.0** (domínio público, sem exigência de atribuição). O README da coleção credita a
+ClipsPal Hook Library como origem dos modelos. O JSON original em inglês está em
+https://post.yaps.ai/tools/assets/viral-hooks.json (coleta em 2026-04-20) e preserva o texto
+original; a página em PT-BR é uma tradução. Aqui o `create-content-en` mantém os modelos em
+inglês e o `create-content-pt-br` usa a versão em português com o guia de uso e as regras da
+skill. Nenhum gancho foi inventado ou reescrito; só organização e camada de instrução.
 
 ## Ajustes no `caveman`
 
