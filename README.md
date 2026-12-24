@@ -16,7 +16,7 @@ são nossos, derivados e melhorados.
 | [`create-content-pt-br`](skills/create-content-pt-br/SKILL.md) | 500 ganchos virais em PT-BR (1.500 exemplos) para abrir Reels, TikTok, Shorts, carrosséis e posts, com guia de quando usar cada categoria. | [Post Yaps · 500 ganchos](https://post.yaps.ai/pt-br/ferramentas/500-ganchos-virais-cada-um-gratis/) · [awesome-ai-startup-stack](https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md) | **Nossa versão** (PT-BR + guia) |
 | [`create-content-en`](skills/create-content-en/SKILL.md) | 500 viral hooks in English (1,500 examples) to open Reels, TikTok, Shorts, carousels, and posts, with a when-to-use guide. | [Post Yaps hook library](https://post.yaps.ai/tools/viral-hook-library/) · [awesome-ai-startup-stack](https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md) | Cópia fiel (EN) |
 | [`short-video`](skills/short-video/SKILL.md) | Produz Shorts/vídeos verticais 1080×1920 para qualquer nicho: roteiro story-first, B assimétrico, twist causal, regra, CTA, Remotion data-driven, voz Cartesia, trilha/SFX, legendas e QA de 25 checks. Inclui bibliotecas Remotion e passe de storytelling. | Skill genérica (derivada do Projeto Europa Short) + [bibliotecas Remotion](skills/short-video/references/remotion-bibliotecas.md) + [storytelling](skills/short-video/references/storytelling.md) | **Nossa versão** (genérica, v13) |
-| [`vox-explainer-video`](skills/vox-explainer-video/SKILL.md) | Vídeos explicativos verticais estilo Vox (1080×1920): colagem editorial, gancho de mistério, revelação tardia, cadeia causal verificada, imagem única por beat, persona variada, safe zones topo/fundo 20–25% sem informação e QA cego obrigatório (maker ≠ QA) antes de entregar. Setup pergunta foto de persona ou edição sem foto. | Inspirada em [CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill), adaptação original local | **Nossa versão** |
+| [`vox-explainer-video`](skills/vox-explainer-video/SKILL.md) | Vídeos explicativos estilo Vox em qualquer formato que o usuário pedir (curto vertical 9:16, longo horizontal 16:9, quadrado): pipeline completo beats → voz → keyframes com style anchor → animação ou motion local ffmpeg → música → assembly, colagem editorial, gancho de mistério, revelação tardia, cadeia causal verificada, imagem única por beat, persona variada, safe zones e QA cego obrigatório (maker ≠ QA) antes de entregar. Setup pergunta foto de persona ou edição sem foto. Sem modelos exatos: capacidades genéricas, qualquer provider. | Derivada de [CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill) (Kingsley, MIT) | **Nossa versão** (pipeline completo + persona/safe zones/QA, provider-agnostic) |
 
 > **Isto é uma junção.** Não somos autores do `i-have-adhd` nem do `caveman` e derivados, nem
 > da biblioteca de ganchos (CC0, Post Yaps / awesome-ai-startup-stack). O `short-video` é nosso
@@ -99,7 +99,7 @@ skills/
   create-content-pt-br/   nossa versão em PT-BR (SKILL.md + references/hooks-pt-br.md)
   create-content-en/      original em inglês (SKILL.md + references/hooks-en.md)
   short-video/            nossa versão genérica (SKILL.md + references/ + scripts/ + template/remotion/)
-  vox-explainer-video/    nossa versão (SKILL.md), explicativo estilo Vox + QA
+  vox-explainer-video/    nossa versão (SKILL.md + references/), explicativo estilo Vox qualquer formato + QA
 LICENSES/                 textos completos das licenças de origem
 SOURCES.md                origem, commit e licença de cada skill
 ```
@@ -114,5 +114,6 @@ SOURCES.md                origem, commit e licença de cada skill
 | [awesome-ai-startup-stack · marketing-video-hooks](https://github.com/richawo/awesome-ai-startup-stack) / [Post Yaps](https://post.yaps.ai/tools/viral-hook-library/) | richawo / Post Yaps (via ClipsPal Hook Library) | CC0-1.0 |
 
 | [yaxeen/storytelling-skills](https://github.com/yaxeen/storytelling-skills) / [kobingogo/addictive-storytelling-skill](https://github.com/kobingogo/addictive-storytelling-skill) | Muhammad Yasin / kobingogo | MIT (referência no `short-video`) |
+| [CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill) | Kingsley (CK42BB) | MIT |
 
 Nossas modificações no `roast`, `create-content-pt-br`, `short-video` e `vox-explainer-video` seguem MIT (veja [LICENSE](LICENSE)).
