@@ -1,7 +1,7 @@
 # Origens (SOURCES)
 
 Este repositório é uma **junção curada**. Cada skill abaixo pertence ao seu autor original; o
-link do upstream está aqui e no README. O `roast`, o `create-content-pt-br` e o `short-video`
+link do upstream está aqui e no README. O `roast`, o `create-content-pt-br`, o `short-video` e o `vox-explainer-video`
 são as versões adaptadas.
 
 | Pasta em `skills/` | Upstream | Caminho no upstream | Snapshot | Licença | Alterada aqui? |
@@ -14,6 +14,7 @@ são as versões adaptadas.
 | `create-content-pt-br` | https://post.yaps.ai/pt-br/ferramentas/500-ganchos-virais-cada-um-gratis/ | https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md | `cc29a23e` (coleta 2026-04-20) | CC0-1.0 | **Sim** (PT-BR + guia "quando usar") |
 | `create-content-en` | https://post.yaps.ai/tools/viral-hook-library/ | https://github.com/richawo/awesome-ai-startup-stack/blob/cc29a23e90eaafeeeb62865aba53dd35415b3b97/resources/marketing-video-hooks.md | `cc29a23e` (coleta 2026-04-20) | CC0-1.0 | Não (original em inglês) |
 | `short-video` | (interno — derivado da skill Projeto Europa Short, sem canal/nicho fixo) | — | v13 (2026-12-23) | MIT | **Sim** (genérica) |
+| `vox-explainer-video` | https://github.com/CK42BB/vox-explainer-skill (inspiração; nenhum arquivo copiado) | — | v1 (2026-12-24) | MIT | **Sim** (adaptação original) |
 
 Página da skill `roast` original: https://skillmd.com/skills/eduardoweberai-cloud/roast
 
@@ -79,3 +80,7 @@ rsync -a --delete /tmp/caveman/skills/caveman-commit/ skills/caveman-commit/
 ```
 
 Depois reaplique os 2 ajustes no `caveman` e atualize o hash do snapshot nesta tabela.
+
+## Vox-explainer-video (`vox-explainer-video`)
+
+Adaptação original inspirada na gramática visual Vox de [CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill); nenhum arquivo dela foi copiado nem executado. Pipeline local (beats -> voz -> keyframes -> ffmpeg), storytelling com gancho de mistério e revelação tardia, explicação causal verificada, imagem única por beat, persona variada a partir de foto de referência (setup pergunta foto ou edição sem foto), safe zones sem informação nos 20–25% do topo/fundo e loop de QA cego obrigatório (maker ≠ QA, PASS/FAIL, máx. 5 rondas) antes de entregar/agendar.
