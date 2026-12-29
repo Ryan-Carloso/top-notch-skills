@@ -365,6 +365,7 @@ Além dos 25 checks técnicos acima, toda peça (vídeo ou foto) passa por um **
 5. **Texto** — ortografia conferida letra a letra, zero referências a quando o conteúdo foi produzido, zero ícones/UI falsos em posts de foto.
 6. **Vídeo** — uma única voz fixa, lip-sync medido ≥ 0,45, imagens estáticas ≤ 2 s cada, abertura falada de 5 segundos.
 7. **Sentimento** — a peça tem de disparar pelo menos um: ganância, medo/FOMO, curiosidade/segredo, indignação/raiva, surpresa/choque, inveja/comparação, esperança, prazer na desgraça alheia, orgulho de saber/partilhar, legal, engraçado. Conteúdo neutro, sem sentimento nenhum, é FAIL → refaz melhor.
+8. **Simplificar/cortar** — tudo o que não agrega nada sai. Nunca falar o código/ticker da ação na narração: falando o nome da empresa, o ticker falado não agrega (ninguém compra por ticker ouvido) — diz só "comprou/vendeu". O mesmo vale para qualquer detalhe que não traz sentimento nem ajuda a entender a história. Se não agrega, corta; se falta algo que agregaria, adiciona.
 
 ## Arquivos de apoio
 
