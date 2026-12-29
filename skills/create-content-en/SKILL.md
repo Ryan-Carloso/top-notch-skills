@@ -54,3 +54,15 @@ Use the library in `references/hooks-en.md` to deliver ready-to-use hooks for th
 - Prefer 5–10 varied options over 30 similar ones. If asked for more, pull from more categories.
 - Do not mention the reference or the word "template"; the reply is the content.
 - If the user asks for the Portuguese version, use the `create-content-pt-br` skill.
+
+## Public QA gate (videos and photos, approved 2026-12-29)
+
+Before anything is published or scheduled, an **independent QA reviewer — never the maker** — judges the finished piece **as the audience, not as a technician**. FAIL → redo → re-QA until PASS, with no retry limit. The QA reply is exactly: PASS/FAIL + the failed item + the exact frame/second. A visible defect is a FAIL; there is no "cosmetic" exception.
+
+1. **Scroll test** — with no context, does the opening line create a question or a conflict within 1 second? If not, FAIL, however pretty it looks.
+2. **Story** — a famous name or giant money + conflict + stakes for the viewer. A bare number with no story is a FAIL.
+3. **Visual, item by item** — text cut off or spilling out of its card, a letter covered, text over text or over a face, weak contrast, a stretched image, safe-zone violations.
+4. **Numbers** — spoken = chart = caption, exactly; a number with no source is a FAIL.
+5. **Text** — spelling checked letter by letter, zero references to when the content was produced, zero fake icons/UI chrome in photo posts.
+6. **Video only** — one single fixed voice, measured lip-sync ≥ 0.45, static images ≤ 2 s each, a 5-second spoken opening.
+7. **Feeling** — the piece must trigger at least one: greed, fear/FOMO, curiosity/secrets, outrage/anger, surprise/shock, envy/comparison, hope, schadenfreude, pride in knowing/sharing, cool, funny. Neutral, feeling-free content is a FAIL → redo it better.

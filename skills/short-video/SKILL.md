@@ -354,6 +354,18 @@ semântica/fatos, negativos.
 - [ ] QA 25/25 true; negativos exit 1; hash do kit estável; mesmo kit entre episódios/template.
 - [ ] Teste cego registrado (LLM = simulado); humano N≥10 e retenção pendentes; gate de aprovação explícita antes de agendar.
 
+### 8. QA de público (prompt aprovado 2026-12-29 — vídeos e fotos)
+
+Além dos 25 checks técnicos acima, toda peça (vídeo ou foto) passa por um **QA independente — nunca quem fez** — que julga **como público, não como técnico**. FAIL → refaz → re-QA até PASS, sem limite de tentativas. A resposta do QA é exatamente: PASS/FAIL + o item que falhou + o frame/segundo exato. Defeito visível é FAIL; não existe exceção "cosmética".
+
+1. **Teste do scroll** — sem contexto, a frase de abertura cria uma pergunta ou um conflito em 1 segundo? Se não, FAIL, por mais bonito que esteja.
+2. **História** — nome famoso ou dinheiro gigante + conflito + stakes para quem vê. Número solto, sem história, é FAIL.
+3. **Visual, item a item** — texto cortado ou fora do cartão, letra tapada, texto sobre texto ou sobre o rosto, contraste fraco, imagem esticada, violação das safe zones.
+4. **Números** — falado = gráfico = legenda, exatamente; número sem fonte é FAIL.
+5. **Texto** — ortografia conferida letra a letra, zero referências a quando o conteúdo foi produzido, zero ícones/UI falsos em posts de foto.
+6. **Vídeo** — uma única voz fixa, lip-sync medido ≥ 0,45, imagens estáticas ≤ 2 s cada, abertura falada de 5 segundos.
+7. **Sentimento** — a peça tem de disparar pelo menos um: ganância, medo/FOMO, curiosidade/segredo, indignação/raiva, surpresa/choque, inveja/comparação, esperança, prazer na desgraça alheia, orgulho de saber/partilhar, legal, engraçado. Conteúdo neutro, sem sentimento nenhum, é FAIL → refaz melhor.
+
 ## Arquivos de apoio
 
 - `template/remotion/` — projeto Remotion de exemplo (kit `hook/mechanism/twist/rule/cta`, `audit`, `story.json`, `README.md` com o schema).
