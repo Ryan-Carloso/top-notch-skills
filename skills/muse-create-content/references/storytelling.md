@@ -1,8 +1,8 @@
-# Storytelling — passe v13 (levers + gates + skills externas)
+# Storytelling — passe único (short + vox)
 
-Pesquisa em **2026-12-23**. Objetivo: reforçar gancho, retenção e payoff do roteiro sem
-enfraquecer nenhuma regra da skill (um caso real, B≠T, causal≠prova, sem pergunta, `factSheet`).
-Funciona para qualquer nicho, canal ou tipo de conteúdo.
+Passe compartilhado por todos os modos de roteiro do `muse-create-content`. Modo `short`: levers + gates abaixo. Modo `vox`: §Vox no fim deste arquivo. Modo `post`: o passe short (alavancas/gates) sem o pipeline de vídeo. Base short: pesquisa em 2026-12-23; reforça gancho, retenção e payoff sem enfraquecer nenhuma regra (um caso real, B≠T, causal≠prova, `factSheet` no short; cadeia causal verificada no vox). **Nenhuma sugestão de storytelling muda fatos, números nem fontes.**
+
+---
 
 ## As 6 alavancas (storytelling-hooks)
 
@@ -89,3 +89,66 @@ Se copiar arquivos de qualquer uma para um repo, manter `LICENSE` e crédito dos
 - [ ] 1 frase de retell ≤18 palavras; sinal de compartilhamento em 1 linha.
 - [ ] `lint_story.py` (se instalado): 0 P0; P1 justificado.
 - [ ] `qa_short.py` 25/25 + negativos depois da animação/voz.
+
+---
+
+## Vox: mistério, revelação tardia, Hormozi
+
+### Storytelling rules (non-negotiable)
+
+- **Mystery hook:** open with the paradox, withhold the best reveal (name, answer,
+  twist) until mid/end. Example shape: "X nearly doubled its stake in one of America's
+  biggest homebuilders. Then the stock fell hard. Here's the story."
+- **Explain WHY it moved:** every price/event move gets a verified cause chain
+  (rates up -> buyers away -> orders down -> profit down -> stock fell), never just
+  "it fell". Research live sources; every number sourced in a project brief; claims
+  scoped exactly; never claim motive/insider intent from records alone.
+- **Adult beginner:** audience is an adult who does not know the subject, not a child
+  and not a specialist. Explain only non-obvious names/terms, in one short clause
+  integrated into the story ("Berkshire Hathaway, Warren Buffett's investment
+  firm, ..."). Never explain obvious basics, never a separate definition beat/card.
+  Every second counts.
+- **No mechanics narration (finance topics):** never narrate filing/report mechanics
+  ("not a live report", "bought on X, reported on Y", "47 days later"). That kills the
+  story. Source at most in one short clause; dates/lag belong in the description if
+  needed.
+- **Disclaimer (finance topics):** "not financial advice" (or equivalent) goes in the
+  video description ONLY — never spoken, never on screen.
+- One concrete money example per big percent move ("$100 became about $78").
+- Arc: cold-open paradox -> context -> escalating explanation -> complication/twist ->
+  resolution/reframe -> CTA. Full arc and sentence rules in
+  `references/production/vox/vox-style-guide.md`.
+
+### Script style: Hormozi structure + copywriting gates
+
+For product/offer films (and any script selling an outcome), write in the Hormozi
+shape — approved 2026-12-30 on a test film ("a historia ficou bom"):
+
+1. **Hook = specific pain with a number.** Name the exact annoying thing, counted.
+   Example: "You post one video. Then you open ten apps to post it again."
+2. **Pain cost in numbers/time.** What the pain costs, quantified: "That's an hour
+   of your day. Every day. For the same video."
+3. **Solution in one line.** The product/mechanism does the painful thing in one
+   move: "Post Engineer does it in one upload."
+4. **Value stack.** Concrete features stated as outcomes, one per clause: "Your
+   first comment posts itself. Every view and like lands in one panel."
+5. **Low-friction CTA.** Free/cheap entry, one action: "It's free in beta. A
+   hundred posts a month. Link in bio." Close by restating the pain killed:
+   "Stop posting the same video ten times."
+
+Copywriting gates (from the coreyhaines31/marketingskills copywriting skill) — run
+every line through all three before locking the script:
+
+- **Can the viewer picture it?** A specific scene/object beats an abstraction.
+- **Can it be proven true or false?** A falsifiable claim is a claim; vague
+  superlatives are decoration. Claims must be supportable — never invented stats,
+  customers, or results.
+- **Swap test:** could a competitor say this exact sentence unchanged? If yes,
+  rewrite it from the facts.
+
+No AI tells: no "it's not X, it's Y" contrast reveals, no negation lists ("no X,
+no Y, no Z" — say what does happen), no colon reveals or self-answered questions
+("The result? 3x faster."), no stock openers ("In today's fast-paced world",
+"Here's the thing", "Say goodbye to", "Unlock the power of"). Clarity over
+cleverness, benefits over features, specific over vague, customer language over
+company language.

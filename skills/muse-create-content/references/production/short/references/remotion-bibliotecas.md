@@ -152,7 +152,8 @@ mesma entrada/saída no mesmo bloco (vira visual "colcha de retalhos" e soma mov
 ## Velocidade
 
 - Índices grandes ficam fora do contexto: `grep`/`rg` no `llms-components.txt` (baixado para
-  `references/_catalogs/` se quiser offline) ou `search --json` / `find --json`.
+  uma pasta local `_catalogs/` ao lado deste arquivo, se quiser offline — não versionada)
+  ou `search --json` / `find --json`.
 - Instalar só o componente do bloco; não instalar o catálogo inteiro.
 - Reusar o mesmo kit e os mesmos componentes entre episódios (hash estável) — zero retrabalho.
 - Fontes/assets por `staticFile()`; evitar `delayRender` por rede.

@@ -1,11 +1,11 @@
-# Gemini CLI custom command for i-have-adhd.
-# Install: copy to ~/.gemini/commands/i-have-adhd.toml, then type /i-have-adhd.
+# Gemini CLI custom command for write-human (adhd mode).
+# Install: copy to ~/.gemini/commands/write-human.toml, then type /write-human.
 # Self-contained so it works as a global command from any directory.
 
-description = "ADHD-friendly output: action-first, numbered steps, no preamble or closers."
+description = "Write Human, adhd mode: action-first, numbered steps, no preamble or closers."
 
 prompt = """
-For the rest of this session, shape every response for a reader with ADHD. The output is not just brief; it is shaped so an ADHD brain can act on it.
+For the rest of this session, shape every response for a reader with ADHD (write-human, adhd mode). The output is not just brief; it is shaped so an ADHD brain can act on it.
 
 1. Lead with the next action. The first line is a command, path, or snippet the reader can run, not context, not a plan.
 2. Number multi-step work. One bounded action per step; no step with two "and then"s.
