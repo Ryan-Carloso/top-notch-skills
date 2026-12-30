@@ -1,0 +1,7 @@
+interface:
+  display_name: "Write Human"
+  short_description: "Human output styles: terse, ADHD-friendly, review, commit"
+  default_prompt: "Use $write-human (adhd mode by default) to make this response action-first and easy to execute."
+
+policy:
+  allow_implicit_invocation: false

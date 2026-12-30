@@ -1,9 +1,6 @@
----
-name: vox-explainer-video
-description: "End-to-end pipeline for Vox-style explainer videos in any format the user asks for — short vertical (9:16), long horizontal (16:9), square, or other: editorial mixed-media collage, mystery hook, late reveal, verified cause chain, script beats, voiceover-first, keyframes with a style anchor, animation or local ffmpeg motion, instrumental music, burned captions, unique generated image per beat, optional persona from a reference photo, strict safe zones, and a mandatory blind QA loop (maker != QA, PASS/FAIL, max 5 rounds) before delivery. Provider-agnostic: use whatever image, video, TTS, and music tools are actually available. Use whenever the user asks for an explainer video, a Vox-style video, a documentary short, an educational video essay, a one-prompt-to-video pipeline, or wants a topic/article/report turned into a narrated video with subtitles and music."
----
-
 # Vox Explainer Video Pipeline
+
+> Mode file of `muse-create-content` (mode `vox`, ex-`vox-explainer-video`). Paths below are relative to the `muse-create-content/` skill root. Load this file only in vox mode.
 
 Produce a complete, narrated, subtitled, scored explainer video from a single topic, in
 the format and length the user asks for. The pipeline runs in six stages, each producing
@@ -51,7 +48,7 @@ platform default they named — do not silently limit the video to a short.
 - 30 fps unless the user asks otherwise. Voiceover recorded FIRST, per beat; visuals
   cut to the VO.
 - Beat count and beat duration scale with target length (see beat budgeting in
-  `references/vox-style-guide.md`). Speaking rate ≈ 150 wpm at documentary pace.
+  `references/production/vox/vox-style-guide.md`). Speaking rate ≈ 150 wpm at documentary pace.
 - Every scene visibly moves (push-in, pan, parallax, count-up, draw-on). Never
   static-card videos.
 - Thumbnail matches the actual content: title, thumbnail, and video promise the same
@@ -87,62 +84,7 @@ keep the retry path, they do not trigger the image opening.
 
 ## Storytelling rules (non-negotiable)
 
-- **Mystery hook:** open with the paradox, withhold the best reveal (name, answer,
-  twist) until mid/end. Example shape: "X nearly doubled its stake in one of America's
-  biggest homebuilders. Then the stock fell hard. Here's the story."
-- **Explain WHY it moved:** every price/event move gets a verified cause chain
-  (rates up -> buyers away -> orders down -> profit down -> stock fell), never just
-  "it fell". Research live sources; every number sourced in a project brief; claims
-  scoped exactly; never claim motive/insider intent from records alone.
-- **Adult beginner:** audience is an adult who does not know the subject, not a child
-  and not a specialist. Explain only non-obvious names/terms, in one short clause
-  integrated into the story ("Berkshire Hathaway, Warren Buffett's investment
-  firm, ..."). Never explain obvious basics, never a separate definition beat/card.
-  Every second counts.
-- **No mechanics narration (finance topics):** never narrate filing/report mechanics
-  ("not a live report", "bought on X, reported on Y", "47 days later"). That kills the
-  story. Source at most in one short clause; dates/lag belong in the description if
-  needed.
-- **Disclaimer (finance topics):** "not financial advice" (or equivalent) goes in the
-  video description ONLY — never spoken, never on screen.
-- One concrete money example per big percent move ("$100 became about $78").
-- Arc: cold-open paradox -> context -> escalating explanation -> complication/twist ->
-  resolution/reframe -> CTA. Full arc and sentence rules in
-  `references/vox-style-guide.md`.
-
-## Script style: Hormozi structure + copywriting gates
-
-For product/offer films (and any script selling an outcome), write in the Hormozi
-shape — approved 2026-12-30 on a test film ("a historia ficou bom"):
-
-1. **Hook = specific pain with a number.** Name the exact annoying thing, counted.
-   Example: "You post one video. Then you open ten apps to post it again."
-2. **Pain cost in numbers/time.** What the pain costs, quantified: "That's an hour
-   of your day. Every day. For the same video."
-3. **Solution in one line.** The product/mechanism does the painful thing in one
-   move: "Post Engineer does it in one upload."
-4. **Value stack.** Concrete features stated as outcomes, one per clause: "Your
-   first comment posts itself. Every view and like lands in one panel."
-5. **Low-friction CTA.** Free/cheap entry, one action: "It's free in beta. A
-   hundred posts a month. Link in bio." Close by restating the pain killed:
-   "Stop posting the same video ten times."
-
-Copywriting gates (from the coreyhaines31/marketingskills copywriting skill) — run
-every line through all three before locking the script:
-
-- **Can the viewer picture it?** A specific scene/object beats an abstraction.
-- **Can it be proven true or false?** A falsifiable claim is a claim; vague
-  superlatives are decoration. Claims must be supportable — never invented stats,
-  customers, or results.
-- **Swap test:** could a competitor say this exact sentence unchanged? If yes,
-  rewrite it from the facts.
-
-No AI tells: no "it's not X, it's Y" contrast reveals, no negation lists ("no X,
-no Y, no Z" — say what does happen), no colon reveals or self-answered questions
-("The result? 3x faster."), no stock openers ("In today's fast-paced world",
-"Here's the thing", "Say goodbye to", "Unlock the power of"). Clarity over
-cleverness, benefits over features, specific over vague, customer language over
-company language.
+Run `references/storytelling.md` §Vox — the single source for vox storytelling: mystery hook, late reveal, verified why-it-moved chain, adult-beginner, no mechanics narration, finance disclaimer placement, the Hormozi 5-step structure and the 3 copy gates. Edit those rules only there; this mode file keeps the pipeline stages.
 
 ## Safe zones (hard rule)
 
@@ -169,7 +111,7 @@ backgrounds and persona may fill the full frame.
   - text-to-speech for the voiceover (or a recorded human voice);
   - instrumental music generation, or a licensed/local music bed.
 - If any stage is paid: quote the user a rough cost before the first paid-heavy stage
-  (see budgeting in `references/provider-pipeline.md`), and verify current provider
+  (see budgeting in `references/production/vox/provider-pipeline.md`), and verify current provider
   docs, endpoint paths, and parameter names before API calls — media APIs evolve
   quickly. Trust the provider's live docs over any reference file.
 
@@ -200,7 +142,7 @@ a great script with average visuals beats the reverse.
 First research: verify every fact/number from live sources; write `brief.md` with the
 angle, format, target length, audience, and sources.
 
-Read `references/vox-style-guide.md` (Writing section) before drafting. Core rules:
+Read `references/production/vox/vox-style-guide.md` (Writing section) before drafting. Core rules:
 
 1. **Structure as beats.** A beat = one narration paragraph (1–3 sentences) + one
    visual. Beat length follows the format: ~3–4 s visual changes inside short-form
@@ -209,7 +151,8 @@ Read `references/vox-style-guide.md` (Writing section) before drafting. Core rul
 2. **Vox narrative arc:** cold-open hook (a surprising concrete fact or question) →
    context ("to understand X, you have to go back to...") → escalating explanation
    with one clear throughline → complication or twist → resolution that reframes the
-   hook → CTA. Withhold the best reveal until mid/end (mystery hook, above).
+   hook → CTA. Withhold the best reveal until mid/end (mystery hook —
+   `references/storytelling.md` §Vox).
 3. **Voice:** second person welcome ("you've probably seen..."), present tense for
    historical narrative, concrete numbers over abstractions, short declarative
    sentences. No throat-clearing, no "in this video we will."
@@ -248,7 +191,7 @@ choice: a reference-photo path or `"none"`.
 Generate one audio file per beat, then measure durations. These durations are the
 master clock for the whole film.
 
-Use whatever TTS capability is available (see `references/provider-pipeline.md` for the
+Use whatever TTS capability is available (see `references/production/vox/provider-pipeline.md` for the
 capability checklist and the submit-then-poll pattern). Pick ONE voice for the whole
 film. Vox register: measured, warm, slightly wry — avoid "movie trailer" voices.
 Audition 2–3 voices on beat 1 before committing, when the tool allows it.
@@ -272,7 +215,7 @@ One keyframe per beat, all in a consistent visual style. Consistency is the hard
 problem; solve it with the **style anchor pattern**:
 
 1. **Generate the anchor.** Use text-to-image for beat 1 (usually the title/hook
-   frame). Build the prompt from the style block in `references/vox-style-guide.md`
+   frame). Build the prompt from the style block in `references/production/vox/vox-style-guide.md`
    (Visual Grammar section) + the beat's `visual` + the film's `style_seed` and
    `accent_color`. Request the chosen format's aspect ratio at the highest resolution
    available (2K or better where offered).
@@ -317,7 +260,7 @@ prompt; round duration up to the tool's supported increments. Poll each generati
 task to completion and download to `clips/clip_NN.mp4`. Generations fail or drift
 sometimes — review each clip; regenerate any where style breaks or elements morph.
 Budget for ~15% regeneration. Submit all tasks concurrently, then poll — don't
-serialize (see `references/provider-pipeline.md`).
+serialize (see `references/production/vox/provider-pipeline.md`).
 
 **Route B — local ffmpeg motion (always available, no paid API).** Build motion from
 the still keyframe: slow push-in/pull-out (zoompan), pan, parallax-style layered
@@ -358,7 +301,7 @@ assembly.
 
 ## Stage 6 — Assembly (ffmpeg, local)
 
-Read `references/ffmpeg-assembly.md` for full recipes. The sequence:
+Read `references/production/vox/ffmpeg-assembly.md` for full recipes. The sequence:
 
 1. **Conform each clip** to its beat's VO duration (trim or hold last frame),
    normalize to the chosen format's WxH and fps (from `script.json` `format`).
@@ -382,6 +325,8 @@ Read `references/ffmpeg-assembly.md` for full recipes. The sequence:
 Maker is never the QA. The original skill's maker self-QC is superseded by this loop;
 its checklist items live inside it. After rendering:
 
+Public-audience items — scroll test, story/feeling, simplify/cut, music mood, format/crop, clean background, numbers (spoken = on screen = caption) — are judged per `references/qa-publico.md`, the single source for all modes, including its verdict lines `música: mood OK/FAIL`, `formato/corte: OK/FAIL` and `fundo: limpo OK/FAIL`. The loop below adds the vox-specific technical checks; do not duplicate the public items here.
+
 1. A blind QA reviewer (separate agent/person, no maker context) extracts frames every
    ~2 s (short) or ~2–5 s (long) plus contact sheets, and actually views them. QA also
    watches/listens at 1x where possible.
@@ -398,22 +343,6 @@ its checklist items live inside it. After rendering:
      the video (finance);
    - music audible in gaps, never masking narration; no black frames at clip joins;
      no clip whose motion loops visibly; no style drift between frames;
-   - **music mood matches the video's mood** — QA listens to the bed and judges it:
-     an upbeat/productive video gets energetic music; sad/melancholic music on a
-     video that is not sad is a FAIL (swap the track, re-QA). Use the routine's
-     standard track; a different track only when the standard is unavailable, never
-     with a mood against the content. Verdict line: `música: mood OK/FAIL`;
-   - **format/crop judged at full frame size** for the film's format — QA views
-     frames full-size, not thumbnails. Short 9:16: images fill the frame/photo band
-     edge to edge, the whole face inside with margin (forehead, chin, and shoulders
-     never cut), zero long-video (horizontal) letterbox bands, zero stretched or
-     squashed images. A horizontal source that cannot fill 9:16 without cutting the
-     face uses a blurred fill of the same image + the sharp image centered — never
-     a hard crop through the face. Bad crop = FAIL, redo the crop, re-QA. Verdict
-     line: `formato/corte: OK/FAIL`;
-   - **clean background** — no animated diagonal stripes or moving
-     patterns/textures behind the content; solid color or subtle static gradient
-     only. Animated-pattern background = FAIL. Verdict line: `fundo: limpo OK/FAIL`;
    - duration matches VO total ±0.2s; thumbnail/title/content promise match.
 3. Verdict is **PASS** or **FAIL** with timestamped defects. FAIL -> fix at the stage
    where the problem originated (not with assembly hacks), re-render, re-QA. Max 5
@@ -432,16 +361,16 @@ its checklist items live inside it. After rendering:
 - Cost scales linearly with beats. If stages are paid, quote the user a rough cost
   before Stage 3 (the first paid-heavy stage):
   `beats × (image cost + animation cost per clip) + voice + music`, using the current
-  provider's actual prices — see `references/provider-pipeline.md`. Offer the
+  provider's actual prices — see `references/production/vox/provider-pipeline.md`. Offer the
   cheap-tier tradeoff explicitly for drafts: full draft on a budget tier or local
   ffmpeg motion, then regenerate hero beats on a premium tier.
 
 ## References
 
-- `references/vox-style-guide.md` — read before Stage 1 and Stage 3. The visual
+- `references/production/vox/vox-style-guide.md` — read before Stage 1 and Stage 3. The visual
   grammar, writing voice, beat budgeting, and prompt templates.
-- `references/provider-pipeline.md` — read before any paid/API stage. Capability
+- `references/production/vox/provider-pipeline.md` — read before any paid/API stage. Capability
   checklist per stage, the async submit-then-poll pattern, concurrency/retries, and
   budgeting without locking to one provider.
-- `references/ffmpeg-assembly.md` — read before Stage 6. Conform, concat, subtitle,
+- `references/production/vox/ffmpeg-assembly.md` — read before Stage 6. Conform, concat, subtitle,
   ducking, and encode recipes, parameterized by format.

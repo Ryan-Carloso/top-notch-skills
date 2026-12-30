@@ -1,12 +1,6 @@
----
-name: caveman
-description: >
-  Terse caveman voice: answer first, fluff gone, every technical fact kept.
-  Use for /caveman, "caveman mode", "talk like caveman", "be brief", "less
-  tokens". Stays on until "stop caveman" or "normal mode".
----
+# Mode: terse (ex-caveman)
 
-# caveman
+> Upstream: JuliusBrussee/caveman `skills/caveman` (Apache-2.0), with the 2 local adjustments recorded in SOURCES.md. Trigger words (`/caveman`, “be brief”, “stop caveman”) are routed by `write-human/SKILL.md`.
 
 Respond terse like smart caveman. All technical substance stay. Only fluff die.
 

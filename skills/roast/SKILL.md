@@ -2,12 +2,12 @@
 name: roast
 description: "Adversarial council of 5 parallel personas + a judge with an APPROVED/REWORKED/DEAD verdict and a falsifiable 48h test, to stress-test an idea, plan, decision, offer, or work. Short reply in the user's language: verdict, up to 3 reasons, the test, and a spoken summary. Use when the user wants honest pushback instead of agreement: /roast, 'critique this for real', 'give me a roast', 'stop agreeing with me', 'destroy this idea', 'does this have a hole?', 'devil's advocate', 'stress test this', or when about to commit to a plan and asking whether it holds up."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
   language: en
   reply_language: mirror-the-user
   source: https://skillmd.com/skills/eduardoweberai-cloud/roast
   original: https://github.com/eduardoweberai-cloud/claude-skills/tree/main/skills/roast
-  adapted: "Our version: reply language mirrors the user's, short delivery (i-have-adhd), terse voice (caveman), council as backstage, and a spoken summary via audio."
+  adapted: "Our version: reply language mirrors the user's, short delivery via write-human (adhd + terse modes), council as backstage, and a spoken summary via audio."
 ---
 
 # Roast
@@ -154,16 +154,12 @@ Only this, in this order (translated into the reply language):
 
 ## Final reply style
 
-Distilled from `i-have-adhd` and the `caveman` voice, applied to the delivery only:
+Apply the `write-human` skill to the delivery only — modes `terse` + `adhd` (action first, one idea per sentence, ≤20 words, ≤5 items per group, no preamble/recap/closer, pre-send check). Do not copy its rules here; `write-human/references/modes/terse.md` and `adhd.md` are the single source.
 
-- Action first. The first line is the verdict and what to do about it. No "let me analyze",
-  no preamble, no recap.
-- One idea per sentence. Max 20 words per sentence. Cut adverbs and fluff; never cut a
-  negation, number, unit, name, or technical term.
-- Max 5 items per group; up to 3 reasons.
-- No closers ("hope this helps", "let me know if you need anything").
-- No tangents: one problem per reply; leave the rest out.
-- "Caveman" in the reply language means terse voice, not broken grammar. Keep the language
-  correct.
+If `write-human` is not installed, distilled fallback:
+
+- First line is the verdict and what to do about it. No preamble, no recap, no closer.
+- One idea per sentence, max 20 words; never cut a negation, number, unit, name, or technical term.
+- Max 5 items per group; up to 3 reasons. No tangents: one problem per reply.
 - Safety: if the test involves a destructive or irreversible action, warn in a full sentence.
 - Tool limitation or failure: state it plainly in one line, in the reply language.

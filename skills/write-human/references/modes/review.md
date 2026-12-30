@@ -1,9 +1,6 @@
----
-name: caveman-review
-description: >
-  Compressed code review - one line per finding with location, problem and fix.
-  Use for /caveman-review, "review this PR", or "review the diff".
----
+# Mode: review (ex-caveman-review)
+
+> Upstream: JuliusBrussee/caveman `skills/caveman-review` (Apache-2.0). Routed by `write-human/SKILL.md`.
 
 Write code review comments terse and actionable. One line per finding. Location, problem, fix. No throat-clearing.
 

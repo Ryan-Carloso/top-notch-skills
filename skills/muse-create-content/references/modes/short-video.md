@@ -1,9 +1,6 @@
----
-name: short-video
-description: "Produz Shorts/vídeos verticais 1080×1920 (30 fps, ~30–55 s) em padrão de excelência para qualquer nicho, canal ou tema: um único caso real com data, gancho de história com anomalia, B que mostra a assimetria sem entregar a causa, twist T que nomeia a causa e o mecanismo, regra no F, CTA no G, animação Remotion data-driven, voz Cartesia, trilha/SFX próprios, legendas ≤2 linhas e QA de 25 checks com factSheet. Inclui bibliotecas de componentes Remotion (Remocn, RemotionUI, snapcn, Onda, Remotion Elements, Remotion Bits) e passe de storytelling. Use para criar, roteirizar, animar, revisar ou testar qualquer short/vídeo curto vertical, em PT-BR ou no idioma do brief."
----
-
 # Short Video — padrão de excelência
+
+> Mode file of `muse-create-content` (mode `short`, ex-`short-video`). Paths below are relative to the `muse-create-content/` skill root. Load this file only in short mode.
 
 Skill genérica: funciona para qualquer canal, nicho ou tipo de conteúdo (história, negócios,
 ciência, tech, comportamento, esporte, curiosidades etc.). **Idioma, nicho, tom, apresentador,
@@ -38,9 +35,9 @@ resto não era X”).
   5 gates** (Stop/Stay/Feel/Finish/Send) de `references/storytelling.md`. É diagnóstico de
   estrutura/gancho: **nunca altera fatos, números, atribuição ou a régua B≠T**; em conflito,
   vale este SKILL.md.
-- **Remotion:** antes de codar cena ou efeito na mão, consultar `references/remotion-bibliotecas.md`
+- **Remotion:** antes de codar cena ou efeito na mão, consultar `references/production/short/references/remotion-bibliotecas.md`
   e reutilizar um componente de **Remocn, RemotionUI, snapcn, Onda, Remotion Elements ou Remotion
-  Bits**; ou use o kit do `template/remotion` (já data-driven e compatível com o QA). Componente
+  Bits**; ou use o kit do `references/production/short/template/remotion` (já data-driven e compatível com o QA). Componente
   externo entra como código copiado no repo, data-driven pelo `story.json`, e passa pelas mesmas
   regras de audit/QA do kit próprio (seção 5.0).
 
@@ -123,7 +120,7 @@ resto não era X”).
 12. **Sem autodeclaração:** “candidato em QA” até QA + teste cego + veredito do loop; teste
     com LLM é “simulado”; humano (N≥10) e retenção são pendências declaradas.
 13. **Bibliotecas e storytelling:** bibliotecas só das fontes listadas em
-    `references/remotion-bibliotecas.md`, código copiado (copy-in) e licença registrada —
+    `references/production/short/references/remotion-bibliotecas.md`, código copiado (copy-in) e licença registrada —
     `snapcn` Pro pago não usar sem autorização; o passe de storytelling
     (`references/storytelling.md`) não muda fatos, números nem a régua B≠T.
 
@@ -137,7 +134,7 @@ resto não era X”).
 | F | 7–10 s | `rule` | Regra em 3 cartões + chip com o dado-chave + fonte 32 px. |
 | G | 4,5–6,5 s | `cta` | CTA único, casado ao objetivo do brief. |
 
-Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `template/remotion` o `timeline.py` calcula
+Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `references/production/short/template/remotion` o `timeline.py` calcula
 `start/dur/voiceStart/captionTimes` a partir dos WAVs (voiceStart absoluto = início do bloco).
 
 ## Fluxo
@@ -166,7 +163,9 @@ Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `template/remotion` o `timel
    (curiosity gap, emotional mirror, conflict engine, relatability, pattern+surprise,
    three-act), as 3 camadas do gancho (frame visual + fala + overlay) e os 5 gates
    Stop/Stay/Feel/Finish/Send. Escolher 1 arco emocional (Man in a Hole / Icarus / Oedipus) e
-   registrar o bookend (o F repete a frase/número do A). Se `addictive-storytelling`
+   registrar o bookend (o F repete a frase/número do A). Aplicar também o Hormozi adaptado ao
+   short e os copy gates de `references/storytelling.md` §Vox (fonte única): dor com número no
+   hook, custo da dor quantificado quando houver oferta, solução só no T (nunca no A/B). Se `addictive-storytelling`
    estiver instalada, rodar `lint_story.py --mode short-video --max-seconds <dur> --strict`
    antes de fechar; corrigir P0 e justificar P1. O passe só reordena/encurta/afia o que é fato
    — proibido inventar detalhe, pergunta retórica ou promessa que o T não pague.
@@ -192,11 +191,11 @@ Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `template/remotion` o `timel
   só com speed/`atempo`.
 - Por bloco, um texto em `segments.json` (`{"a": "...", "b": "...", ...}`):
   ```bash
-  python3 scripts/cartesia_tts.py --out build/voice --segments segments.json \
+  python3 references/production/short/scripts/cartesia_tts.py --out build/voice --segments segments.json \
     --speed 1.45 --language pt --key-file /caminho/da/chave [--voice-id ID]
   for id in a b t f g; do
-    python3 scripts/tighten_voice.py --in build/voice/$id.mp3 \
-      --out template/remotion/public/story/voice-$id.wav
+    python3 references/production/short/scripts/tighten_voice.py --in build/voice/$id.mp3 \
+      --out references/production/short/template/remotion/public/story/voice-$id.wav
   done
   ```
   `cartesia_clone_voice.py --media host.mp4 --out voice-clone.json --name "Host" --language pt`
@@ -209,7 +208,7 @@ Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `template/remotion` o `timel
   de chunk, o `caption_times` interpola por sílabas e dá durações irreais (ex.: 0,2 s/0,97 s nos
   últimos chunks). Nesse caso rode antes do `timeline.py`:
   ```bash
-  python3 scripts/align_cuts.py --story projeto-video/src/story/story.json \
+  python3 references/production/short/scripts/align_cuts.py --story projeto-video/src/story/story.json \
     --wav-dir projeto-video/public/story --write
   ```
   Ele escolhe `cutSec` por bloco no vale de energia RMS mais próximo do alvo silábico
@@ -221,15 +220,15 @@ Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `template/remotion` o `timel
 ### 4. Trilha e SFX
 
 ```bash
-python3 scripts/make_music.py --duration <segundos+3> --out template/remotion/public/story/music.wav
-python3 scripts/make_sfx.py --out template/remotion/public/story/sfx
+python3 references/production/short/scripts/make_music.py --duration <segundos+3> --out references/production/short/template/remotion/public/story/music.wav
+python3 references/production/short/scripts/make_sfx.py --out references/production/short/template/remotion/public/story/sfx
 ```
 Música 104 BPM, volume 0.085; SFX ancorados nos beats, sem mascarar voz.
 
 ### 5. Remotion: kit data-driven + template
 
-Copie `template/remotion/` para o projeto do vídeo (ex.: `cp -R template/remotion projeto-video`)
-e preencha `src/story/story.json`. Formato completo no `template/remotion/README.md`.
+Copie `references/production/short/template/remotion/` para o projeto do vídeo (ex.: `cp -R references/production/short/template/remotion projeto-video`)
+e preencha `src/story/story.json`. Formato completo no `references/production/short/template/remotion/README.md`.
 
 ```
 src/kit/AuditContext.tsx    contexto do render de auditoria (fundo congelado, sem legendas/overlays)
@@ -238,12 +237,12 @@ src/kit/machines.tsx        Hook, Mechanism, Twist, Rule, Cta (data-driven)
 src/kit/StoryRenderer.tsx   toca voz/SFX/música e renderiza cenas
 src/story/story.json        roteiro + tempos + captionTimes + qaSpec + factSheet
 src/Root.tsx                Composition Story (props audit)
-scripts/timeline.py         calcula start/dur/voiceStart/captionTimes a partir dos WAVs
+scripts/timeline.py         (skill: references/production/short/scripts/timeline.py) calcula start/dur/voiceStart/captionTimes a partir dos WAVs
 ```
 
 ```bash
 cd projeto-video
-python3 ../../scripts/timeline.py --story src/story/story.json --wav-dir public/story --write
+python3 <skill-dir>/references/production/short/scripts/timeline.py --story src/story/story.json --wav-dir public/story --write
 npx remotion render src/index.ts Story out/story.mp4 --codec=h264 --crf=20 --concurrency=1
 npx remotion render src/index.ts Story out/story-audit.mp4 --codec=h264 --crf=28 --scale=0.5 \
   --concurrency=1 --props='{"audit":true}'
@@ -253,7 +252,7 @@ npx remotion render src/index.ts Story out/story-audit.mp4 --codec=h264 --crf=28
 
 Ordem: **buscar no índice → instalar só o componente → adaptar dados do `story.json` → render
 audit (`audit:true`) → QA 25/25**. Guia completo, catálogo e comandos em
-`references/remotion-bibliotecas.md`.
+`references/production/short/references/remotion-bibliotecas.md`.
 
 | Precisa de… | Biblioteca | Instalar / buscar |
 |---|---|---|
@@ -278,7 +277,7 @@ audit (`audit:true`) → QA 25/25**. Guia completo, catálogo e comandos em
 2. **Audit:** no render `audit:true` (fundo congelado, sem legendas/overlays), componente de terceiro que seja fundo/sweep/overlay desliga como o kit próprio; movimento forte precisa vir do conteúdo (`movement_content_*` ≥70% visual / ≥20% forte em cada bloco principal).
 3. **Layout:** respeitar 1080×1920, fontes 32 px, ≤2 linhas, conteúdo y≈150–1260 e ≤3 números-herói por bloco. Componente que estoura o frame é descartado, não “espremido”.
 4. **Dados:** zero texto fixo de exemplo do componente; números/textos vêm do `story.json`/`factSheet`. Não inventar métrica para preencher o componente.
-5. **Cópia e licença:** instalar copia o código para o repo (copy-in, não vira dependência runtime). Registrar nome/versão/origem/licença em `references/remotion-bibliotecas.md`; snapcn Pro pago não usar sem autorização.
+5. **Cópia e licença:** instalar copia o código para o repo (copy-in, não vira dependência runtime). Registrar nome/versão/origem/licença em `references/production/short/references/remotion-bibliotecas.md`; snapcn Pro pago não usar sem autorização.
 6. **Hash do kit:** componente que entrar em `src/kit/` mantém o hash idêntico entre episódios/template; adicionar por commit/reuso, não editar por episódio.
 7. **Fontes/assets:** usar `staticFile()`/fontes locais; nada de buscar fonte/imagem em runtime (render lento ou `delayRender`).
 
@@ -301,7 +300,7 @@ npx remotion render src/index.ts Story out/story-audit.mp4 --codec=h264 --crf=28
 ### 7. QA obrigatório (25 checks)
 
 ```bash
-python3 scripts/qa_short.py \
+python3 references/production/short/scripts/qa_short.py \
   --story projeto-video/src/story/story.json \
   --video out/final.mp4 \
   --motion-video projeto-video/out/story-audit.mp4 \
@@ -354,25 +353,13 @@ semântica/fatos, negativos.
 - [ ] QA 25/25 true; negativos exit 1; hash do kit estável; mesmo kit entre episódios/template.
 - [ ] Teste cego registrado (LLM = simulado); humano N≥10 e retenção pendentes; gate de aprovação explícita antes de agendar.
 
-### 8. QA de público (prompt aprovado 2026-12-29 — vídeos e fotos)
+### 8. QA de público
 
-Além dos 25 checks técnicos acima, toda peça (vídeo ou foto) passa por um **QA independente — nunca quem fez** — que julga **como público, não como técnico**. FAIL → refaz → re-QA até PASS, sem limite de tentativas. A resposta do QA é exatamente: PASS/FAIL + o item que falhou + o frame/segundo exato. Defeito visível é FAIL; não existe exceção "cosmética".
-
-1. **Teste do scroll** — sem contexto, a frase de abertura cria uma pergunta ou um conflito em 1 segundo? Se não, FAIL, por mais bonito que esteja.
-2. **História** — nome famoso ou dinheiro gigante + conflito + stakes para quem vê. Número solto, sem história, é FAIL.
-3. **Visual, item a item** — texto cortado ou fora do cartão, letra tapada, texto sobre texto ou sobre o rosto, contraste fraco, imagem esticada, violação das safe zones.
-4. **Números** — falado = gráfico = legenda, exatamente; número sem fonte é FAIL.
-5. **Texto** — ortografia conferida letra a letra, zero referências a quando o conteúdo foi produzido, zero ícones/UI falsos em posts de foto.
-6. **Vídeo** — uma única voz fixa, lip-sync medido ≥ 0,45, imagens estáticas ≤ 2 s cada, abertura falada de 5 segundos. Exceção: com o limite de geração de vídeo esgotado, a abertura é imagens da persona a mudar a cada 2 s com o hook dobrado na voz fixa (lip-sync N/A) — nunca bloquear a peça à espera do reset do limite; erros 503 transitórios continuam com retry.
-7. **Sentimento** — a peça tem de disparar pelo menos um: ganância, medo/FOMO, curiosidade/segredo, indignação/raiva, surpresa/choque, inveja/comparação, esperança, prazer na desgraça alheia, orgulho de saber/partilhar, legal, engraçado. Conteúdo neutro, sem sentimento nenhum, é FAIL → refaz melhor.
-8. **Simplificar/cortar** — tudo o que não agrega nada sai. Regra: se o detalhe não traz sentimento nem ajuda a entender/agir, corta; se falta algo que agregaria, adiciona. Exemplos: FINANÇAS — nunca falar ticker/código da ação na narração (nome da empresa basta, diz só "comprou/vendeu"). FORA DE FINANÇAS — especificações técnicas/jargão que o público não usa (nº de modelo, versão, parâmetros internos), nomes de ferramentas/processos internos, datas de bastidores, passos intermédios sem consequência, repetir em palavras o que a imagem já mostra. Teste: "o público sente ou entende mais com isto?" Não = corta.
-9. **Mood da música** (vídeo) — o QA ouve a música de fundo e julga o mood: tem de combinar com o tom do vídeo. Música triste/melancólica num vídeo positivo é FAIL → troca a faixa e re-QA. Usar a faixa standard da rotina; faixa diferente só se a standard estiver indisponível, nunca com mood contrário ao conteúdo. Linha no veredicto: `música: mood OK/FAIL`.
-10. **Formato/corte** — o QA vê os frames em tamanho real e julga o enquadramento para o formato. Curto 9:16: imagens enchem o frame de ponta a ponta, cara inteira dentro com margem (testa, queixo e ombros nunca cortados), zero letterbox/bandas de vídeo longo horizontal, zero imagem esticada. Fonte horizontal que não enche 9:16 sem cortar a cara usa fundo desfocado da mesma imagem + imagem nítida centrada — nunca corte duro pela cara. Corte mau = FAIL. Linha no veredicto: `formato/corte: OK/FAIL`.
-11. **Fundo limpo** — proibido fundo com riscas diagonais animadas ou padrão/textura em movimento atrás do conteúdo; fundo = cor sólida limpa ou gradiente subtil estático, o movimento vem dos cards/números/imagens. Fundo com padrão animado = FAIL. Linha no veredicto: `fundo: limpo OK/FAIL`.
+Run `references/qa-publico.md` verbatim — the single public-QA source for all modes (independent QA, never the maker; FAIL → redo → re-QA; verdict exactly PASS/FAIL + failed item + exact frame/second). Do not copy the 11 items here; edit them only in `references/qa-publico.md`.
 
 ## Arquivos de apoio
 
-- `template/remotion/` — projeto Remotion de exemplo (kit `hook/mechanism/twist/rule/cta`, `audit`, `story.json`, `README.md` com o schema).
-- `references/remotion-bibliotecas.md` — guia v13 das bibliotecas Remotion (Remocn, RemotionUI, snapcn, Onda, Remotion Elements, Remotion Bits): comandos, catálogos/índices, licenças, mapa por bloco e regras de audit/determinismo.
+- `references/production/short/template/remotion/` — projeto Remotion de exemplo (kit `hook/mechanism/twist/rule/cta`, `audit`, `story.json`, `README.md` com o schema).
+- `references/production/short/references/remotion-bibliotecas.md` — guia v13 das bibliotecas Remotion (Remocn, RemotionUI, snapcn, Onda, Remotion Elements, Remotion Bits): comandos, catálogos/índices, licenças, mapa por bloco e regras de audit/determinismo.
 - `references/storytelling.md` — passe de storytelling: 6 alavancas, 3 camadas do gancho, 5 gates Stop/Stay/Feel/Finish/Send, arcos, skills externas recomendadas (MIT) e checklist.
-- `scripts/cartesia_tts.py`, `cartesia_clone_voice.py`, `tighten_voice.py`, `caption_times.py`, `align_cuts.py`, `timeline.py`, `make_music.py`, `make_sfx.py`, `qa_short.py`.
+- `references/production/short/scripts/cartesia_tts.py`, `cartesia_clone_voice.py`, `tighten_voice.py`, `caption_times.py`, `align_cuts.py`, `timeline.py`, `make_music.py`, `make_sfx.py`, `qa_short.py`.

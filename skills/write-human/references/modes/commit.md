@@ -1,9 +1,6 @@
----
-name: caveman-commit
-description: >
-  Write a Conventional Commits message compressed to intent only. Use for
-  "write a commit", "commit message", /commit or /caveman-commit.
----
+# Mode: commit (ex-caveman-commit)
+
+> Upstream: JuliusBrussee/caveman `skills/caveman-commit` (Apache-2.0). Routed by `write-human/SKILL.md`.
 
 Write commit messages terse and exact. Conventional Commits format. No fluff. Why over what.
 
