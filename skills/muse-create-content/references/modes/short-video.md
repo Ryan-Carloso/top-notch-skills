@@ -163,7 +163,9 @@ Timeline: `voiceDur = ceil(wav_dur × fps) + 2`; no `references/production/short
    (curiosity gap, emotional mirror, conflict engine, relatability, pattern+surprise,
    three-act), as 3 camadas do gancho (frame visual + fala + overlay) e os 5 gates
    Stop/Stay/Feel/Finish/Send. Escolher 1 arco emocional (Man in a Hole / Icarus / Oedipus) e
-   registrar o bookend (o F repete a frase/número do A). Se `addictive-storytelling`
+   registrar o bookend (o F repete a frase/número do A). Aplicar também o Hormozi adaptado ao
+   short e os copy gates de `references/storytelling.md` §Vox (fonte única): dor com número no
+   hook, custo da dor quantificado quando houver oferta, solução só no T (nunca no A/B). Se `addictive-storytelling`
    estiver instalada, rodar `lint_story.py --mode short-video --max-seconds <dur> --strict`
    antes de fechar; corrigir P0 e justificar P1. O passe só reordena/encurta/afia o que é fato
    — proibido inventar detalhe, pergunta retórica ou promessa que o T não pague.

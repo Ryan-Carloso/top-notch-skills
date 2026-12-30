@@ -62,6 +62,26 @@ Passe compartilhado por todos os modos de roteiro do `muse-create-content`. Modo
    pessoa ou detalhe; texto final só usa o que está no `factSheet`. Verbos da fonte
    (“informou”, “alegou”, “pretende”) preservados.
 
+## Hormozi no short/post (adaptação — não é o passe vox)
+
+A estrutura Hormozi de 5 passos (§Vox) foi escrita para filme de produto/oferta, onde a solução
+pode aparecer cedo. No short/post ela entra adaptada, sem quebrar a régua B≠T nem o payoff tardio:
+
+1. **Hook = dor específica com número** (igual ao passo 1 do vox): a coisa irritante contada.
+2. **Custo da dor em número/tempo** (passo 2) — quando o tema é oferta/produto. Em caso real
+   narrado, o custo é a consequência concreta já presente na espinha factual, nunca inventada.
+3. **Solução NÃO entra no A/B.** O passo 3 do vox (“solução em uma linha”) aqui vira o payoff:
+   mecanismo/causa só no T, prova depois (`causal < proof` no `qa_short.py`). Entregar a solução
+   no hook mata a lacuna e quebra os checks semânticos.
+4. **Value stack = T/F pagos como resultado**, um por cláusula — cada item precisa estar no
+   `factSheet`.
+5. **CTA de baixo atrito** (passo 5): fórmula `[verbo de ação] + [o que ganha] + [qualificador]`;
+   proibido CTA fraco (“clique aqui”, “saiba mais”, “comece agora” sem dizer o que se ganha).
+   Fechar reapresentando a dor morta (o bookend do F já faz isso — mesma frase).
+
+Os 3 copy gates e os AI tells de §Vox valem para toda linha do short/post (fonte única lá;
+não copiar para cá).
+
 ## Skills externas recomendadas (MIT)
 
 - **`storytelling-hooks`** — https://github.com/yaxeen/storytelling-skills (MIT, 9 skills;
@@ -87,6 +107,8 @@ Se copiar arquivos de qualquer uma para um repo, manter `LICENSE` e crédito dos
 - [ ] F faz bookend com A e fecha a regra em 3 cartões; G com 1 CTA.
 - [ ] Sem “pergunta/resposta” na fala, legenda, tela ou `story.json`.
 - [ ] 1 frase de retell ≤18 palavras; sinal de compartilhamento em 1 linha.
+- [ ] Hook/CTA falados: 2–3 candidatos gerados e travados; CTA = ação + ganho (+ qualificador), sem CTA fraco (“clique aqui”, “saiba mais”).
+- [ ] Copy gates §Vox nas linhas-chave (imagem concreta / falseável / swap test) + self-check sem AI tells (sem em-dash em hook/CTA, sem trailing pile-on, ≤1 fragmento e ≤1 lista de 3 por peça).
 - [ ] `lint_story.py` (se instalado): 0 P0; P1 justificado.
 - [ ] `qa_short.py` 25/25 + negativos depois da animação/voz.
 
@@ -152,3 +174,32 @@ no Y, no Z" — say what does happen), no colon reveals or self-answered questio
 "Here's the thing", "Say goodbye to", "Unlock the power of"). Clarity over
 cleverness, benefits over features, specific over vague, customer language over
 company language.
+
+CTA formula: [action verb] + [what they get] + [qualifier if needed]. Weak CTAs banned:
+Submit, Sign Up, Learn More, Click Here, Get Started (without the payoff named).
+
+Declined claims name their unlock. When a claim can't be supported, don't write it and don't
+silently drop it: name it, offer the closest supportable alternative, and state exactly what
+evidence would unlock it (a review export, a written guarantee policy, a citable study or
+dataset). Four leak patterns keep declined claims alive — all banned: a fact's condition
+dropped (“up to 40% off” without “on annual plans”), an implication stated as fact (“syncs
+hourly” does not supply “always up to date”; absolutes like “every/always/zero” need a source
+stating them), a softer rewording of the declined claim (“trusted by many”), and a credential
+nobody supplied (“certified/expert” — describe what it does, leave out who does it).
+
+Decompose and lock: for the hook line, the pain-cost line and the CTA, draft 2–3 candidates,
+keep the best, fix its worst flaw, lock it. Ration the punch: most lines plain, specific and
+declarative; one or two punchy moments per piece (usually the hook and the CTA).
+
+Self-check before locking: search for “not / isn't / no / without / ? / : / —” in hook, CTA
+and short copy and check each hit; read every sentence over 20 words (3+ commas = trailing
+pile-on suspect); count fragments and lists of three (max one of each per piece); read it
+aloud; swap-test the hook and the CTA. Banned extras: trailing pile-ons (a complete claim
+followed by “, no X, no Y” — end the sentence at the claim), em dashes in short copy (hook,
+CTA, captions, subheads), buzzwords standing in for facts (“seamless”, “powerful”, “unlock”,
+“streamline” → replace with the fact they stand in for). If a fix needs a fact you don't have,
+flag `[NEED: ...]` instead of inventing around it.
+
+If the input already has a real voice (the user's own script or angle), restore it instead of
+replacing it: keep their vocabulary and emphasis, fix only the buried lead, vague lines and
+tells. A point edit (“tighten this hook”) changes only what was asked.

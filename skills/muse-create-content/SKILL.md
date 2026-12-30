@@ -40,9 +40,10 @@ for a hooks-only request.
 4. **Filled > raw.** Deliver finished lines (no brackets, no "template"
    talk), 5–10 varied options over 30 similar ones, numbered, no preamble.
 5. **Storytelling pass.** Before locking any script (short/vox/post), run
-   `references/storytelling.md`: hook levers/gates (short) or mystery hook,
-   late reveal, Hormozi structure + copy gates (vox, §Vox). It never changes
-   facts or numbers.
+   `references/storytelling.md`: hook levers/gates + adapted Hormozi (short/post),
+   or mystery hook, late reveal, full Hormozi structure (vox, §Vox). Copy gates
+   (picture it / falsifiable / swap test + AI-tells self-check) apply to every
+   mode. It never changes facts or numbers.
 6. **Public QA gate.** Before publishing/scheduling anything, an independent
    reviewer (never the maker) judges it as audience: `references/qa-publico.md`.
    FAIL → redo → re-QA. No "cosmetic exception".
