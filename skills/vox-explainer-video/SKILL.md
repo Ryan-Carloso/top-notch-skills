@@ -57,6 +57,34 @@ platform default they named — do not silently limit the video to a short.
 - Thumbnail matches the actual content: title, thumbnail, and video promise the same
   thing.
 
+## Editing is vox, always
+
+The edit follows this vox-explainer flow — persona/image opening, statics ≤ 2 s each
+with varied persona moments (never the same image twice), animated data scenes
+(~3 s), mystery/reveal structure, burned captions, safe zones. A wall of
+giant-number cards is NOT a substitute for vox editing: big numbers belong inside
+animated data beats, not as the whole film. If a cut could be a slide deck, it is
+not vox — rebuild it as beats.
+
+**Clean background, never animated patterns:** no animated diagonal stripes or any
+moving pattern/texture behind the content — it looks strange and distracts.
+Backgrounds are a clean solid color or a subtle STATIC gradient. Motion comes from
+the cards, numbers, and images, never from the background.
+
+## Opening: talking head, with an image fallback
+
+Default opening (persona films): a ~5 s talking-head clip of the persona speaking
+the hook, hook text on screen + burned captions. Never a parked still photo.
+
+**Image fallback — only when the video-generation budget is exhausted**
+(e.g. a `video_daily_budget_exhausted` error): do not block the film waiting for
+the budget reset. Build the opening from persona IMAGES changing every 2 s across
+the ~5 s opening, the hook dubbed with the film's fixed TTS voice, hook text on
+screen + burned captions. QA adapts in this case: lip-sync is N/A (no spoken clip)
+and the 2 s image changes satisfy the statics ≤ 2 s rule. This fallback is ONLY for
+budget exhaustion — transient errors (503 / model overloaded / outcome unknown)
+keep the retry path, they do not trigger the image opening.
+
 ## Storytelling rules (non-negotiable)
 
 - **Mystery hook:** open with the paradox, withhold the best reveal (name, answer,
@@ -81,6 +109,40 @@ platform default they named — do not silently limit the video to a short.
 - Arc: cold-open paradox -> context -> escalating explanation -> complication/twist ->
   resolution/reframe -> CTA. Full arc and sentence rules in
   `references/vox-style-guide.md`.
+
+## Script style: Hormozi structure + copywriting gates
+
+For product/offer films (and any script selling an outcome), write in the Hormozi
+shape — approved 2026-12-30 on a test film ("a historia ficou bom"):
+
+1. **Hook = specific pain with a number.** Name the exact annoying thing, counted.
+   Example: "You post one video. Then you open ten apps to post it again."
+2. **Pain cost in numbers/time.** What the pain costs, quantified: "That's an hour
+   of your day. Every day. For the same video."
+3. **Solution in one line.** The product/mechanism does the painful thing in one
+   move: "Post Engineer does it in one upload."
+4. **Value stack.** Concrete features stated as outcomes, one per clause: "Your
+   first comment posts itself. Every view and like lands in one panel."
+5. **Low-friction CTA.** Free/cheap entry, one action: "It's free in beta. A
+   hundred posts a month. Link in bio." Close by restating the pain killed:
+   "Stop posting the same video ten times."
+
+Copywriting gates (from the coreyhaines31/marketingskills copywriting skill) — run
+every line through all three before locking the script:
+
+- **Can the viewer picture it?** A specific scene/object beats an abstraction.
+- **Can it be proven true or false?** A falsifiable claim is a claim; vague
+  superlatives are decoration. Claims must be supportable — never invented stats,
+  customers, or results.
+- **Swap test:** could a competitor say this exact sentence unchanged? If yes,
+  rewrite it from the facts.
+
+No AI tells: no "it's not X, it's Y" contrast reveals, no negation lists ("no X,
+no Y, no Z" — say what does happen), no colon reveals or self-answered questions
+("The result? 3x faster."), no stock openers ("In today's fast-paced world",
+"Here's the thing", "Say goodbye to", "Unlock the power of"). Clarity over
+cleverness, benefits over features, specific over vague, customer language over
+company language.
 
 ## Safe zones (hard rule)
 
@@ -336,6 +398,22 @@ its checklist items live inside it. After rendering:
      the video (finance);
    - music audible in gaps, never masking narration; no black frames at clip joins;
      no clip whose motion loops visibly; no style drift between frames;
+   - **music mood matches the video's mood** — QA listens to the bed and judges it:
+     an upbeat/productive video gets energetic music; sad/melancholic music on a
+     video that is not sad is a FAIL (swap the track, re-QA). Use the routine's
+     standard track; a different track only when the standard is unavailable, never
+     with a mood against the content. Verdict line: `música: mood OK/FAIL`;
+   - **format/crop judged at full frame size** for the film's format — QA views
+     frames full-size, not thumbnails. Short 9:16: images fill the frame/photo band
+     edge to edge, the whole face inside with margin (forehead, chin, and shoulders
+     never cut), zero long-video (horizontal) letterbox bands, zero stretched or
+     squashed images. A horizontal source that cannot fill 9:16 without cutting the
+     face uses a blurred fill of the same image + the sharp image centered — never
+     a hard crop through the face. Bad crop = FAIL, redo the crop, re-QA. Verdict
+     line: `formato/corte: OK/FAIL`;
+   - **clean background** — no animated diagonal stripes or moving
+     patterns/textures behind the content; solid color or subtle static gradient
+     only. Animated-pattern background = FAIL. Verdict line: `fundo: limpo OK/FAIL`;
    - duration matches VO total ±0.2s; thumbnail/title/content promise match.
 3. Verdict is **PASS** or **FAIL** with timestamped defects. FAIL -> fix at the stage
    where the problem originated (not with assembly hacks), re-render, re-QA. Max 5
