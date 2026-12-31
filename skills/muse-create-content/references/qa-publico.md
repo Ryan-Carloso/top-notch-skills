@@ -2,9 +2,14 @@
 
 Texto aprovado em 2026-12-29 (ex-`create-content-pt-br`, §QA de público). Vale para hooks expandidos, short, vox, post e foto. Os modos apontam para cá; edições do QA só acontecem neste arquivo.
 
-## QA de público (vídeos e fotos, aprovado 2026-12-29)
+## QA de público (vídeos e fotos, aprovado 2026-12-29; dois QA + notas, 2026-12-31)
 
-Antes de publicar ou agendar qualquer peça, um **QA independente — nunca quem fez** — julga o resultado final **como público, não como técnico**. FAIL → refaz → re-QA até PASS, sem limite de tentativas. A resposta do QA é exatamente: PASS/FAIL + o item que falhou + o frame/segundo exato. Defeito visível é FAIL; não existe exceção "cosmética".
+Antes de publicar ou agendar qualquer peça, **dois QA independentes — nenhum é quem fez**:
+
+- **QA1 cego** — recebe só a peça final, zero contexto/checklist/script, e julga como público: paravas o scroll? vias/lias até ao fim? partilhavas? o que está estranho? + nota geral 0–10.
+- **QA2 checklist** — a lista abaixo, nota 0–10 por item + nota geral.
+
+PASS só se **os dois** tiverem nota geral ≥ 8 e nenhum item < 6. FAIL em qualquer um → refaz → re-QA dos dois, sem limite. Defeitos sempre com frame/segundo exato; defeito visível é FAIL, sem exceção "cosmética" — mesmo fora da checklist. **O maker aprende:** defeito apanhado vira regra de criação (na cabeça/processo de quem faz), para o QA não gastar tokens a reapanhar o mesmo erro; esta skill guarda só o processo, não a lista de erros.
 
 1. **Teste do scroll** — sem contexto, a primeira linha cria uma pergunta ou um conflito em 1 segundo? Se não, FAIL, por mais bonito que esteja.
 2. **História** — nome famoso ou dinheiro gigante + conflito + stakes para quem vê. Número solto, sem história, é FAIL.
